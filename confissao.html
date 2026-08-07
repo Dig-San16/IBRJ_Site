@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confissão de Fé Batista de Londres de 1689 — Igreja Batista Reformada de Jabaquara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16232d;
+  --parchment:#f4efe3;
+  --parchment-dark:#e9dfc7;
+  --burgundy:#6f2c3f;
+  --brass:#a9803f;
+  --brass-light:#c9a565;
+  --charcoal:#2a2622;
+  --alice:#eef2f5;
+  --rule: rgba(169,128,63,0.4);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--parchment);
+  color:var(--charcoal);
+  font-family:'Source Serif 4', serif;
+  line-height:1.7;
+}
+a{color:inherit;}
+
+header#topo{
+  background:var(--ink);
+  color:var(--alice);
+  padding:2.4rem 1.5rem 2rem;
+  text-align:center;
+  border-bottom:1px solid var(--rule);
+}
+header#topo p.eyebrow{
+  font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--brass-light); margin:0 0 0.6rem;
+}
+header#topo h1{
+  font-family:'Fraunces', serif;
+  font-weight:500;
+  font-size:clamp(1.6rem, 4vw, 2.4rem);
+  margin:0 0 0.4rem;
+}
+header#topo p.sub{
+  font-style:italic; opacity:0.75; margin:0;
+  font-size:0.95rem;
+}
+header#topo .voltar{
+  display:inline-block;
+  margin-top:1.4rem;
+  font-size:0.75rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--brass-light);
+  text-decoration:none;
+  border-bottom:1px solid var(--brass-light);
+}
+
+.layout{
+  display:grid;
+  grid-template-columns: 260px 1fr;
+  max-width:1200px;
+  margin:0 auto;
+  gap:0;
+}
+
+nav#sumario{
+  position:sticky;
+  top:0;
+  align-self:start;
+  max-height:100vh;
+  overflow-y:auto;
+  padding:2rem 1.2rem 3rem;
+  border-right:1px solid var(--rule);
+}
+nav#sumario h2{
+  font-family:'Fraunces', serif;
+  font-size:0.95rem;
+  font-weight:500;
+  color:var(--burgundy);
+  margin:0 0 1rem;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+}
+nav#sumario ol{
+  list-style:none;
+  margin:0; padding:0;
+  counter-reset:cap;
+}
+nav#sumario li{
+  counter-increment:cap;
+  margin-bottom:0.15rem;
+}
+nav#sumario a{
+  display:block;
+  text-decoration:none;
+  font-size:0.82rem;
+  color:var(--charcoal);
+  padding:0.35rem 0.4rem;
+  border-radius:2px;
+  transition:background .15s ease, color .15s ease;
+}
+nav#sumario a::before{
+  content:counter(cap) ". ";
+  color:var(--brass);
+  font-weight:600;
+}
+nav#sumario a:hover, nav#sumario a.active{
+  background:rgba(169,128,63,0.14);
+  color:var(--burgundy);
+}
+
+main{
+  padding:2.5rem clamp(1.2rem, 4vw, 4rem) 6rem;
+  max-width:760px;
+}
+main > p.intro{
+  font-style:italic;
+  color:#5c564a;
+  border-left:3px solid var(--brass);
+  padding-left:1rem;
+  margin-bottom:3rem;
+}
+
+.capitulo{
+  margin-bottom:4rem;
+  padding-bottom:3rem;
+  border-bottom:1px solid var(--rule);
+  scroll-margin-top:1.5rem;
+}
+.capitulo .num{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  color:var(--brass);
+  font-size:0.95rem;
+  margin:0 0 0.2rem;
+}
+.capitulo h2{
+  font-family:'Fraunces', serif;
+  font-weight:500;
+  font-size:clamp(1.3rem, 2.6vw, 1.7rem);
+  color:var(--ink);
+  margin:0 0 1.6rem;
+}
+.capitulo p{
+  margin:0 0 1.1rem;
+  text-align:justify;
+}
+.capitulo p .marcador{
+  font-weight:600;
+  color:var(--burgundy);
+  margin-right:0.3em;
+}
+.capitulo .refs{
+  margin-top:1.6rem;
+  padding-top:1rem;
+  border-top:1px dashed var(--rule);
+  font-size:0.78rem;
+  color:#7a7364;
+  font-style:italic;
+}
+
+.topo-link{
+  position:fixed;
+  bottom:1.6rem; right:1.6rem;
+  background:var(--ink);
+  color:var(--alice);
+  width:42px; height:42px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none;
+  font-size:1rem;
+  border:1px solid var(--brass-light);
+  opacity:0.85;
+}
+.topo-link:hover{opacity:1;}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;}
+  nav#sumario{
+    position:static;
+    max-height:none;
+    border-right:none;
+    border-bottom:1px solid var(--rule);
+  }
+}
+
+
+    /* ---------- DOACAO ---------- */
+    section#doacao {
+      background: #16232d;
+      color: #dbe2e6;
+      padding: 3rem 2rem 1.6rem;
+    }
+
+    section#doacao .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .doacao-top {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .doacao-col h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: #9fb0ba;
+      margin: 0 0 1rem;
+    }
+
+    .prog-item {
+      margin-bottom: 1.3rem;
+    }
+
+    .prog-item h4 {
+      color: #c9a565;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 0.3rem;
+    }
+
+    .prog-item p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #dbe2e6;
+    }
+
+    .email-destaque {
+      margin: 0 0 1.8rem;
+    }
+
+    .email-destaque a {
+      color: #eef2f5;
+      font-weight: 600;
+      font-size: 1.02rem;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+    }
+
+    .email-destaque a:hover {
+      border-color: #c9a565;
+      color: #c9a565;
+    }
+
+    .redes-doacao {
+      display: flex;
+      gap: 0.9rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .redes-doacao .rede {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(238, 242, 245, 0.08);
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .redes-doacao .rede svg {
+      width: 19px;
+      height: 19px;
+      fill: #dbe2e6;
+    }
+
+    .redes-doacao .rede:hover {
+      transform: translateY(-2px);
+      background: rgba(201, 165, 101, 0.18);
+    }
+
+    .redes-doacao .rede:hover svg {
+      fill: #c9a565;
+    }
+
+    .pix-bloco {
+      border-top: 1px solid rgba(238, 242, 245, 0.12);
+      padding-top: 1.4rem;
+    }
+
+    .pix-chave {
+      font-size: 0.95rem;
+      margin: 0 0 1rem;
+    }
+
+    .pix-chave strong {
+      color: #c9a565;
+    }
+
+    .pix-bloco ol {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.85rem;
+      color: #b7c1c7;
+      line-height: 1.9;
+    }
+
+    .doacao-col.qrcode {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .qr-placeholder {
+      width: 130px;
+      height: 130px;
+      background: #0f1922;
+      border: 1px dashed rgba(201, 165, 101, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #8b98a0;
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .qr-nota {
+      font-size: 0.7rem;
+      color: #6b7981;
+      text-align: center;
+      max-width: 150px;
+      margin: 0;
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer-rule {
+      border: none;
+      border-top: 1px solid rgba(201, 165, 101, 0.35);
+      margin: 0 0 1.6rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .footer-logo .cruz {
+      width: 26px;
+      height: 26px;
+      fill: #eef2f5;
+    }
+
+    .footer-logo-texto {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .footer-logo-texto strong {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: #eef2f5;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .footer-logo-texto span {
+      font-size: 0.68rem;
+      color: #c9a565;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-logo img {
+      height: 64px;
+      width: 64px;
+    }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: #8b98a0;
+      text-align: center;
+      line-height: 1.6;
+      margin: 0;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .footer-privacidade {
+      font-size: 0.8rem;
+      color: #9fb0ba;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+
+    .footer-privacidade:hover {
+      color: #c9a565;
+    }
+
+    @media (max-width:900px) {
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+      }
+
+      .footer-col.qrcode {
+        align-items: flex-start;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+</style>
+</head>
+<body>
+
+<header id="topo">
+  <p class="eyebrow">O que cremos</p>
+  <h1>Confissão de Fé Batista de Londres de 1689</h1>
+  <p class="sub">Padrão confessional da Igreja Batista Reformada do Jabaquara</p>
+  <a href="index.html" class="voltar">← Voltar ao site</a>
+</header>
+
+<div class="layout">
+  <nav id="sumario" aria-label="Sumário dos capítulos">
+    <h2>Capítulos</h2>
+    <ol>
+      <li><a href="#cap1">As Escrituras Sagradas</a></li>
+      <li><a href="#cap2">Deus e a Santíssima Trindade</a></li>
+      <li><a href="#cap3">O Decreto de Deus</a></li>
+      <li><a href="#cap4">A Criação</a></li>
+      <li><a href="#cap5">A Providência</a></li>
+      <li><a href="#cap6">A Queda do Homem</a></li>
+      <li><a href="#cap7">O Pacto de Deus</a></li>
+      <li><a href="#cap8">Cristo, o Mediador</a></li>
+      <li><a href="#cap9">O Livre-Arbítrio</a></li>
+      <li><a href="#cap10">O Chamado Eficaz</a></li>
+      <li><a href="#cap11">A Justificação</a></li>
+      <li><a href="#cap12">A Adoção</a></li>
+      <li><a href="#cap13">A Santificação</a></li>
+      <li><a href="#cap14">A Fé Salvadora</a></li>
+      <li><a href="#cap15">O Arrependimento</a></li>
+      <li><a href="#cap16">As Boas Obras</a></li>
+      <li><a href="#cap17">A Perseverança dos Santos</a></li>
+      <li><a href="#cap18">A Certeza da Graça</a></li>
+      <li><a href="#cap19">A Lei de Deus</a></li>
+      <li><a href="#cap20">O Evangelho e Sua Graça</a></li>
+      <li><a href="#cap21">A Liberdade Cristã</a></li>
+      <li><a href="#cap22">O Culto e o Dia do Senhor</a></li>
+      <li><a href="#cap23">Juramentos e Votos</a></li>
+      <li><a href="#cap24">O Magistrado Civil</a></li>
+      <li><a href="#cap25">O Matrimônio</a></li>
+      <li><a href="#cap26">A Igreja</a></li>
+      <li><a href="#cap27">A Comunhão dos Santos</a></li>
+      <li><a href="#cap28">Batismo e Ceia do Senhor</a></li>
+      <li><a href="#cap29">O Batismo</a></li>
+      <li><a href="#cap30">A Ceia do Senhor</a></li>
+      <li><a href="#cap31">O Estado Após a Morte</a></li>
+      <li><a href="#cap32">O Juízo Final</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <p class="intro">As referências bíblicas de cada parágrafo estão listadas de forma abreviada ao final de cada capítulo, sem o texto integral do versículo — consulte-as em uma Bíblia impressa ou aplicativo de sua preferência.</p>
+
+    <section class="capitulo" id="cap1">
+      <p class="num">Capítulo 1</p>
+      <h2>As Sagradas Escrituras</h2>
+      <p><span class="marcador">1.</span> A Sagrada Escritura é a única regra suficiente, certa e infalível de conhecimento para a salvação, de fé e de obediência. A luz da natureza, e as obras da criação e da providência, manifestam a bondade, a sabedoria e o poder de Deus, de tal modo que os homens ficam inescusáveis; contudo não são suficientes para dar conhecimento de Deus e de sua vontade que é necessário para a salvação. Por isso, em diversos tempos e por diferentes modos, o Senhor foi servido revelar-se a si mesmo e declarar sua vontade à sua igreja. E para a melhor preservação e propagação da verdade, e o mais seguro estabelecimento e conforto da Igreja, contra a corrupção da carne e a malícia de Satanás e do mundo, foi igualmente servido fazer escrever por completo todo esse conhecimento de Deus e revelação de sua vontade necessários à salvação; o que torna a Escritura indispensável, tendo cessado aqueles antigos modos em que Deus revelava sua vontade a seu povo.</p>
+      <p><span class="marcador">2.</span> Sob o nome de Sagradas Escrituras ou Palavra de Deus escrita, incluem-se agora todos os livros do Velho Testamento e Novo Testamento, todos os quais foram dados por inspiração de Deus, para serem a regra de fé e vida prática.</p>
+      <p><span class="marcador">3.</span> Os livros comumente chamados Apócrifos, não sendo de inspiração divina, não fazem parte do cânon ou compêndio das Escrituras. Portanto, nenhuma autoridade têm para a Igreja de Deus, e nem podem ser de modo algum aprovados ou utilizados, senão como quaisquer outros escritos humanos.</p>
+      <p><span class="marcador">4.</span> A autoridade da Sagrada Escritura, razão pela qual deve ser crida e obedecida, não depende do testemunho de qualquer homem ou igreja, mas provém inteiramente de Deus, sendo Ele mesmo a verdade e o seu autor. A Escritura, portanto, tem que ser recebida, por ser a Palavra de Deus.</p>
+      <p><span class="marcador">5.</span> Pelo testemunho da Igreja de Deus podemos ser movidos e persuadidos a ter em alto e reverente apreço as Sagradas Escrituras. A santidade do assunto, a eficácia da doutrina, a majestade do estilo, a harmonia de todas as partes, o propósito do todo (que é dar toda glória a Deus), a plena revelação que faz do único meio de salvação para o homem, e muitas outras excelências incomparáveis e perfeição completa, são argumentos pelos quais abundantemente se evidencia serem elas a Palavra de Deus. Contudo, a nossa plena persuasão e certeza quanto à sua verdade infalível e divina autoridade provém da operação interna do Espírito Santo, que pela Palavra e com a Palavra testifica aos nossos corações.</p>
+      <p><span class="marcador">6.</span> Todo o conselho de Deus, concernente a todas as coisas necessárias para a sua própria glória, para a salvação do homem, a fé e a vida, está expressamente declarado ou necessariamente contido na Sagrada Escritura. A ela nada em tempo algum se acrescentará, quer por nova revelação do Espírito, quer por tradições de homens. Entretanto, reconhecemos ser necessária a iluminação interior, da parte do Espírito de Deus, para a compreensão salvadora daquilo que é revelado na Palavra. Reconhecemos que há algumas circunstâncias, concernentes à adoração a Deus e ao governo da igreja, que são peculiares às sociedades e costumes humanos, e que devem ser ordenadas pela luz da natureza e pela prudência cristã, segundo as normas gerais da Palavra que sempre devem ser observadas.</p>
+      <p><span class="marcador">7.</span> Na Escritura não são todas as coisas igualmente claras, nem igualmente evidentes para todos. Mesmo assim, as coisas que precisam ser conhecidas, cridas e obedecidas para a salvação estão claramente propostas e explicadas em uma passagem ou outra; e, pelo devido uso de meios comuns, não apenas os eruditos, mas também os indoutos, podem obter uma compreensão suficiente de tais coisas.</p>
+      <p><span class="marcador">8.</span> O Antigo Testamento em hebraico e o Novo Testamento em grego, tendo sido diretamente inspirados por Deus e, pelo seu singular cuidado e providência, conservados puros no correr dos séculos, são, portanto, autênticos, de maneira que, em toda controvérsia de natureza religiosa, a Igreja deve apelar para eles como palavra final. Mas visto que essas línguas originais não são conhecidas de todo o povo de Deus, os Testamentos devem ser traduzidos para a língua de cada nação, a fim de que, permanecendo a Palavra no povo de Deus, abundantemente, todos adorem a Deus de maneira aceitável, e pela paciência e consolação das Escrituras possam ter esperança.</p>
+      <p><span class="marcador">9.</span> A regra infalível de interpretação das Escrituras é a própria Escritura. Portanto, sempre que houver dúvida quanto ao verdadeiro e pleno sentido de qualquer passagem, essa passagem deve ser examinada em confrontação com outras passagens, que falem mais claramente.</p>
+      <p><span class="marcador">10.</span> O juiz supremo, pelo qual todas as controvérsias religiosas devem ser resolvidas, não pode ser outro senão a Sagrada Escritura entregue pelo Espírito Santo. Nossa fé recorrerá à Escritura para a decisão final.</p>
+      <p class="refs">Referências: 2Tm 3.15-17; Is 8.20; Lc 16.29,31; Ef 2.20; Rm 1.19-21; 2.14,15; Sl 19.1-3; Hb 1.1; Pv 22.19-21; Rm 15.4; 2Pe 1.19,20; Lc 24.27,44; Rm 3.2; Jo 16.13,14; 1Co 2.10-12; 1Jo 2.20,27; Gl 1.8,9; Jo 6.45; 1Co 2.9-12; 1Co 11.13,14; 14.26,40; 2Pe 3.16; Sl 19.7; 119.130; At 15.15,16,28.23; Mt 22.29,31.</p>
+    </section>
+
+    <section class="capitulo" id="cap2">
+      <p class="num">Capítulo 2</p>
+      <h2>Deus e a Santíssima Trindade</h2>
+      <p><span class="marcador">1.</span> O Senhor nosso Deus é somente um, o Deus vivo e verdadeiro, cuja subsistência está em si mesmo e provém de si mesmo; infinito em seu ser e perfeição, cuja essência por ninguém pode ser compreendida, senão por Ele mesmo. Ele é um espírito puríssimo, invisível, sem corpo, membros ou paixões; o único que possui imortalidade, habitando em luz inacessível; imutável, imenso, eterno, incompreensível, todo-poderoso; em tudo infinito, santíssimo, sapientíssimo; completamente livre e absoluto, operando todas as coisas segundo o conselho da sua própria vontade, que é justíssima e imutável, e para a sua própria glória; amantíssimo, gracioso, misericordioso, longânimo; abundante em verdade e benignidade, perdoando a iniquidade, a transgressão e o pecado; o recompensador daqueles que o buscam diligentemente; contudo justíssimo e terrível em seus julgamentos, odiando todo pecado, e que de modo nenhum inocentará o culpado.</p>
+      <p><span class="marcador">2.</span> Deus tem em si mesmo e de si mesmo toda a vida, glória, bondade e bem-aventurança. Somente ele é auto-suficiente, em si e para si mesmo; e não precisa de nenhuma das criaturas que fez, nem delas deriva glória alguma; mas somente manifesta, nelas, por elas, para elas e sobre elas a sua própria glória. Ele, somente, é a fonte de toda existência, tendo o mais soberano domínio sobre todas as criaturas. Todas as coisas estão abertas e manifestas perante Ele; o seu conhecimento é infinito, infalível e independe da criatura, de maneira que para Ele nada é contingente ou incerto. Ele é santíssimo em todos os seus pensamentos, em todas as suas obras, e em todos os seus mandamentos. A Ele são devidos, da parte de anjos e de homens, toda adoração, todo serviço, e toda obediência.</p>
+      <p><span class="marcador">3.</span> Neste ser divino e infinito há três pessoas: o Pai, a Palavra (ou Filho) e o Espírito Santo; de uma mesma substância, igual poder e eternidade, possuindo cada uma inteira essência divina, que é indivisível. O Pai, de ninguém é gerado ou procedente; o Filho é gerado eternamente do Pai; o Espírito Santo procede do Pai e do Filho, eternamente; todos infinitos e sem princípio de existência. Portanto, um só Deus; que não deve ser dividido em seu ser ou natureza, mas, sim, distinguido pelas diversas propriedades peculiares e relativas, e relações pessoais. Essa doutrina da Trindade é o fundamento de toda a nossa comunhão com Deus e confortável dependência dEle.</p>
+      <p class="refs">Referências: 1Co 8.4,6; Dt 6.4; Jr 10.10; Is 48.12; Êx 3.14; Jo 4.24; 1Tm 1.17; Dt 4.15,16; Ml 3.6; 1Rs 8.27; Jr 23.23; Sl 90.2; Gn 17.1; Is 6.3; Sl 115.3; Is 46.10; Pv 16.4; Rm 11.36; Êx 34.6,7; Hb 11.6; Ne 9.32,33; Sl 5.5,6; Na 1.2,3; Jo 5.26; Sl 148.13; 119.68; Jó 22.2,3; Rm 11.34-36; Dn 4.25,34,35; Hb 4.13; Ez 11.5; At 15.18; Sl 145.17; Ap 5.12-14; 1Jo 5.7; Mt 28.19; 2Co 13.13; Jo 14.11; 1Co 8.6; Jo 1.14,18; 15.26; Gl 4.6.</p>
+    </section>
+
+    <section class="capitulo" id="cap3">
+      <p class="num">Capítulo 3</p>
+      <h2>O Decreto de Deus</h2>
+      <p><span class="marcador">1.</span> Desde toda a eternidade, Deus mesmo decretou todas as coisas que iriam acontecer no tempo; e isto Ele fez segundo o conselho da sua própria vontade, muito sábia e muito santa. Fê-lo, porém, de um modo em que Deus em nenhum sentido é o autor do pecado, nem se torna co-responsável pelo pecado, nem faz violência à vontade de suas criaturas, nem impede a livre ação das causas secundárias ou contingentes.</p>
+      <p><span class="marcador">2.</span> Embora Deus saiba tudo quanto pode ou poderá acontecer, em todas as condições possíveis, Ele nada decretou por causa do seu conhecimento prévio do futuro ou daquilo que viria a acontecer em determinada situação.</p>
+      <p><span class="marcador">3.</span> Pelo decreto, e para manifestação da glória de Deus, alguns homens e alguns anjos são predestinados para a vida eterna através de Jesus Cristo, para louvor da sua graça gloriosa. Os demais são deixados em seu pecado, agindo para sua própria e justa condenação; e isto para louvor da justiça gloriosa de Deus.</p>
+      <p><span class="marcador">4.</span> Os anjos e homens predestinados estão designados de forma particular e imutável, e o seu número é tão certo e definido que não pode ser aumentado ou diminuído.</p>
+      <p><span class="marcador">5.</span> Dentre a humanidade, aqueles que são predestinados para a vida, Deus os escolheu em Cristo para glória eterna; e isto de acordo com o seu propósito eterno e imutável, pelo conselho secreto e pelo beneplácito da sua vontade, antes da fundação do mundo, apenas por sua livre graça e amor, nada havendo em suas criaturas que servisse como causa ou condição para essa escolha.</p>
+      <p><span class="marcador">6.</span> Deus não apenas designou os eleitos para glória, de acordo com o propósito eterno e expontâneo da sua vontade, mas também preordenou todos os meios pelos quais o seu propósito será efetivado. Por isso os eleitos, achando-se caídos em Adão, são redimidos em Cristo e chamados eficazmente para a fé nEle, pela ação do Espírito Santo, e no seu devido tempo; e são justificados, adotados, santificados e guardados pelo poder de Deus, mediante a fé, para salvação. Ninguém mais é redimido por Cristo, chamado eficazmente, justificado, adotado, santificado e salvo, senão unicamente os eleitos.</p>
+      <p><span class="marcador">7.</span> Este alto mistério da predestinação deve ser tratado com especial prudência e cuidado, para que os homens, atentando para a vontade de Deus revelada em sua Palavra, e prestando-lhe obediência, possam assegurar-se de sua eleição eterna, pela comprovação de sua chamada eficaz. Será desse modo que a doutrina da predestinação promoverá louvor, reverência e admiração a Deus, bem como humildade, diligência e consolação abundante para todos os que obedecem sinceramente ao evangelho.</p>
+      <p class="refs">Referências: Is 46.10; Ef 1.11; Hb 6.17; Rm 9.15,18; Tg 1.13; 1Jo 1.5; At 4.27,28; Jo 19.11; Nm 23.19; Ef 1.3-5; At 15.18; Rm 9.11,13,16,18; 1Tm 5.21; Mt 25.34; Ef 1.5,6; Rm 9.22,23; Jd 4; 2Tm 2.19; Jo 13.18; Ef 1.4,9,11; Rm 8.30; 2Tm 1.9; 1Ts 5.9; Rm 9.13,16; Ef 2.5,12; 1Pe 1.2; 2Ts 2.13; 1Ts 5.9,10; Rm 8.30; 1Pe 1.5; Jo 10.26; 17.9; 6.64; 1Ts 1.4,5; 2Pe 1.10; Ef 1.6; Rm 11.33; Rm 11.5,6,20; Lc 10.20.</p>
+    </section>
+
+    <section class="capitulo" id="cap4">
+      <p class="num">Capítulo 4</p>
+      <h2>A Criação</h2>
+      <p><span class="marcador">1.</span> No princípio, aprouve ao Deus triuno (Pai, Filho e Espírito Santo), para manifestação da glória do seu poder, sabedoria e bondade eternais, criar ou fazer o mundo e todas as coisas que nele existem, tanto visíveis como invisíveis, no espaço de seis dias; e tudo muito bom.</p>
+      <p><span class="marcador">2.</span> Depois de ter feito todas as demais criaturas, Deus criou o ser humano, homem e mulher, dotados de uma alma racional e imortal. E os adequou perfeitamente para a vida para Deus, para a qual foram criados, tendo sido feitos segundo a imagem de Deus, em conhecimento, retidão e verdadeira santidade, possuindo a lei de Deus inscrita em seus corações, e o poder para cumpri-la. No entanto havia a possibilidade de transgressão, pois foram deixados na liberdade e sua própria vontade, a qual estava sujeita a mudanças.</p>
+      <p><span class="marcador">3.</span> Além de terem a lei de Deus escrita em seus corações, eles também receberam a ordem de não comerem da árvore da ciência do bem e do mal; enquanto obedeceram a esse preceito, foram felizes em sua comunhão com Deus e tiveram domínio sobre todas as criaturas.</p>
+      <p class="refs">Referências: Jo 1.2,3; Hb 1.2; Jó 26.13; Rm 1.20; Cl 1.16; Gn 1.31; Gn 1.27; 2.7; Ec 7.29; Gn 1.26; Rm 2.14,15; Gn 3.6; Os 13.9; Gn 2.17; 1.26,28.</p>
+    </section>
+
+    <section class="capitulo" id="cap5">
+      <p class="num">Capítulo 5</p>
+      <h2>A Providência Divina</h2>
+      <p><span class="marcador">1.</span> Deus, o bom criador de todas as coisas, em seu poder e sabedoria infinitos, mantém, dirige, dispõe de, e governa todas as criaturas e coisas, desde as maiores até às mínimas, pela sua muito sábia e muito santa providência, para que cumpram com a finalidade para a qual foram criadas.</p>
+      <p><span class="marcador">2.</span> Em relação à presciência e ao decreto de Deus, todas as coisas acontecem imutável e infalivelmente, de maneira que nada sucede por acaso ou fora da providência de Deus. No entanto, por esta mesma providência, Deus dirige os acontecimentos por meio de causas secundárias, que operam livremente, ou como leis fixas, ou por interdependência.</p>
+      <p><span class="marcador">3.</span> Normalmente, Deus faz uso de meios em sua providência, mas é livre para operar sem, acima de, e contra os meios ordinários, segundo bem entenda.</p>
+      <p><span class="marcador">4.</span> A onipotência, a sabedoria inescrutável e a infinita bondade de Deus se manifestam na providência, de um modo tão abrangente, que o seu conselho determinado se estende até mesmo à queda no pecado e a todos os outros atos pecaminosos, sejam de homens ou de anjos. Isto envolve mais do que uma mera permissão, porque Deus, muito sábia e muito poderosamente, limita, regula e governa os atos pecaminosos. Mesmo assim, a pecaminosidade desses atos procede das criaturas, e não de Deus, que, sendo muito santo e muito justo, não é nem pode ser o autor do pecado; e nem pode aprová-lo.</p>
+      <p><span class="marcador">5.</span> Deus, que é muito sábio, justo e gracioso, muitas vezes deixa os seus próprios filhos entregues a várias tentações e à corrupção de seus próprios corações, por algum tempo, para propósitos justos e santos. Por isso, tudo o que sobrevem aos eleitos acontece por designação divina, para a glória de Deus e o bem de seus filhos.</p>
+      <p><span class="marcador">6.</span> Quanto aos perversos e ímpios, Deus, como reto juiz, os cega e endurece, em razão de pecados anteriores. Ele não apenas lhes nega a sua graça; às vezes Ele também lhes retira os dons que já possuíam, e os expõe a situações que se tornam ocasiões de pecado. Em outras palavras, Ele os entrega às suas próprias paixões, às tentações do mundo e ao poder de Satanás.</p>
+      <p><span class="marcador">7.</span> A providência de Deus se estende a todas as criaturas, em geral; mas, acima de tudo, cuida de sua igreja, e tudo dispõe para o bem dela.</p>
+      <p class="refs">Referências: Hb 1.3; Jó 38.11; Is 46.10,11; Sl 135.6; Mt 10.29-31; Ef 1.11; At 2.23; Pv 16.33; Gn 8.22; At 27.31,44; Is 55.10,11; Os 1.7; Rm 4.19-21; Dn 3.27; Rm 11.32-34; 2Sm 24.1; 1Cr 21.1; 2Rs 19.28; Sl 76.10; Gn 50.20; Is 10.6,7,12; Sl 50.21; 1Jo 2.16; 2Cr 32.25,26,31; 2Co 12.7-9; Rm 8.28; Rm 1.24-26,28; 11.7,8; Dt 29.4; Mt 13.12; Dt 2.30; 2Rs 8.12,13; Sl 81.11,12; 2Ts 2.10-12; Êx 8.15,32; Is 6.9,10; 1Pe 2.7,8; 1Tm 4.10; Am 9.8,9; Is 43.3-5.</p>
+    </section>
+
+    <section class="capitulo" id="cap6">
+      <p class="num">Capítulo 6</p>
+      <h2>A Queda do Homem; o Pecado e Sua Punição</h2>
+      <p><span class="marcador">1.</span> Deus criou o homem justo e perfeito, e lhe deu uma lei justa, que lhe seria para vida, se a guardasse, ou para morte, se a desobedecesse. Mesmo assim o homem não manteve por muito tempo a sua honra. Satanás valeu-se da astúcia da serpente para seduzir Eva; e esta seduziu a Adão, que, sem ser compelido, transgrediu voluntariamente a lei instituída na criação, e a ordem de não comer do fruto proibido. De acordo com seu conselho sábio e santo, aprouve a Deus permitir a transgressão, porque, no âmbito do seu propósito, mesmo isso Ele usaria para a sua própria glória.</p>
+      <p><span class="marcador">2.</span> Por esse pecado, nossos primeiros pais decaíram de sua condição original de retidão e comunhão com Deus. No pecado deles nós também pecamos, e por isso a morte veio sobre todos; todos se tornaram mortos no pecado e totalmente corrompidos, em todas as faculdades e partes do corpo e da alma.</p>
+      <p><span class="marcador">3.</span> Sendo eles os ancestrais e, pelo desígnio de Deus, os representantes de toda humanidade, a culpa do pecado foi imputada a toda a sua posteridade, e a corrupção natural passou a todos os seus descendentes, por nascimento, visto que todos são concebidos em pecado. E são por sua natureza filhos da ira, escravos do pecado e passíveis de morte; e estão todos sujeitos às misérias espirituais, temporais e eternais, a menos que o Senhor Jesus os liberte.</p>
+      <p><span class="marcador">4.</span> Da corrupção natural procedem todas as atuais transgressões, porque ela nos torna completamente indispostos, incapacitados e contrários a todo bem, e totalmente inclinados para todo o mal.</p>
+      <p><span class="marcador">5.</span> Durante esta vida, a corrupção de natureza permanece, mesmo naqueles que são regenerados. E embora ela seja perdoada e mortificada mediante Cristo, a corrupção em si, as suas inclinações, e o que dela procede, tudo é verdadeiramente pecado.</p>
+      <p class="refs">Referências: Gn 2.16,17; 3.6,12,13; 2Co 11.3; Rm 3.23; 5.12; Tt 1.15; Gn 6.5; Jr 17.9; Rm 3.10-19; Rm 5.12-19; 1Co 15.21,22,45,49; Sl 51.5; Jó 14.4; Ef 2.3; Rm 6.20; Hb 2.14,15; 1Ts 1.10; Tg 1.14,15; Mt 15.19; Rm 8.7; Cl 1.21; Rm 7.18,23; Ec 7.20; 1Jo 1.8; Rm 7.23-25; Gl 5.17.</p>
+    </section>
+
+    <section class="capitulo" id="cap7">
+      <p class="num">Capítulo 7</p>
+      <h2>O Pacto de Deus</h2>
+      <p><span class="marcador">1.</span> A distância entre Deus e a criatura é tão grande que, embora as criaturas racionais lhe devam obediência, por ser Ele o criador, elas jamais poderiam alcançar o Dom da vida, senão por alguma condescendência voluntária da parte de Deus. E isto Ele se agradou em expressar por meio de um pacto com o homem.</p>
+      <p><span class="marcador">2.</span> Tendo o homem trazido sobre si mesmo a maldição da lei, por causa de sua queda no pecado, o Senhor teve por bem estabelecer o pacto da graça. Neste pacto Deus oferece gratuitamente, a pecadores, vida e salvação por Jesus Cristo, requerendo-lhes fé nEle para que sejam salvos, e prometendo dar o Espírito Santo a todos os que estão destinados para a vida eterna, para lhes dar a vontade e a capacidade para crerem.</p>
+      <p><span class="marcador">3.</span> Este pacto está revelado no evangelho: primeiramente na promessa feita a Adão, de salvação pelo descendente da mulher; depois, por etapas sucessivas, até que sua plena revelação foi manifestada no Novo Testamento. O pacto está fundamentado na eterna aliança que havia entre o Pai e o Filho para a redenção dos eleitos; é somente pela graça deste pacto que os descendentes de Adão que são salvos obtêm vida e uma bendita imortalidade, pois o homem é agora totalmente incapaz de ser aceito diante de Deus nos mesmos termos em que Adão vivia, em seu estado de inocência.</p>
+      <p class="refs">Referências: Lc 17.10; Jó 35.7,8; Gn 2.17; Gl 3.10; Rm 3.20,21; 8.3; Mc 16.15,16; Jo 3.16; Ez 36.26,27; Jo 6.44,45; Sl 110.3; Gn 3.15; Hb 1.1; 2Tm 1.9; Tt 1.2; Hb 11.6,13; Rm 4.1,2; At 4.12; Jo 8.56.</p>
+    </section>
+
+    <section class="capitulo" id="cap8">
+      <p class="num">Capítulo 8</p>
+      <h2>Cristo, o Mediador</h2>
+      <p><span class="marcador">1.</span> Em seu propósito eterno, e de acordo com o pacto estabelecido entre ambos, aprouve a Deus escolher e destinar o Senhor Jesus Cristo, seu Filho unigênito, para ser o mediador entre Deus e os homens; para ser o profeta, sacerdote e rei; o cabeça e Salvador de sua Igreja; o herdeiro de todas as coisas e juiz do mundo. Desde toda a eternidade, Deus deu-Lhe um povo para ser sua descendência, e para que, em tempo, esse povo seja por Ele redimido, chamado, justificado, santificado e glorificado.</p>
+      <p><span class="marcador">2.</span> O Filho de Deus, Segunda pessoa da Trindade Santa – sendo o próprio Deus eterno, o resplendor da glória do Pai, da mesma essência e igual ao Pai – Ele fez o mundo, sustém e governa todas as coisas que criou. Quando veio a plenitude do tempo, Ele tomou sobre si a natureza humana, com todas as suas propriedades essenciais e fraquezas comuns – porém, sem pecado. E foi concebido pelo Espírito Santo, no ventre da Virgem Maria. Foi nascido de mulher, da tribo de Judá, da descendência de Abraão e de Davi, segundo previam as Escrituras. Desse modo, duas naturezas completas, perfeitas e distintas foram inseparavelmente unidas, em uma única pessoa, sem conversão, composição ou confusão. E essa pessoa é verdadeiramente Deus e verdadeiramente homem; no entanto, um só Cristo, o único mediador entre Deus e os homens.</p>
+      <p><span class="marcador">3.</span> Em sua natureza humana assim unida à divina, na pessoa do Filho, o Senhor Jesus foi santificado e ungido com o Espírito Santo, sobremaneira. Nele se encontram todos os tesouros da sabedoria e do conhecimento, porque aprouve ao Pai que nEle habitasse toda plenitude, a fim de que, sendo santo, inculpável e sem mácula, cheio de graça e de verdade, Ele fosse plenamente qualificado para exercer o ofício de mediador e fiador, ofício que Ele mesmo não tomou para si, mas para o qual foi chamado por seu Pai. E o Pai lhe conferiu às mãos toda autoridade e julgamento, e ordenou que executasse essa autoridade.</p>
+      <p><span class="marcador">4.</span> Esse ofício o Senhor Jesus assumiu de muitíssima boa vontade e cumpriu perfeitamente; foi para isso que nasceu sob a lei. Ele suportou o castigo que a nós era devido. E foi feito pecado e maldição, por nossa causa, suportando as tristezas mais aflitivas em sua alma, e os sofrimentos mais dolorosos em seu corpo. Foi crucificado e morreu; e, embora tenha estado sob o poder da morte, seu corpo não viu corrupção. Ao terceiro dia Ele se levantou dentre os mortos, com o mesmo corpo em que havia sofrido, e com o qual ascendeu ao céu. Ele está assentado à direita de seu Pai, como intercessor, e voltará para julgar homens e anjos, no fim do mundo.</p>
+      <p><span class="marcador">5.</span> Por sua obediência perfeita, e pelo sacrifício que fez de si mesmo, o Senhor Jesus satisfez plenamente a justiça de Deus, obteve a reconciliação e adquiriu uma herança eterna no reino dos céus, para todos quantos foram dados a Ele pelo Pai.</p>
+      <p><span class="marcador">6.</span> O preço da redenção não foi pago por Cristo senão após a sua encarnação. No entanto, a virtude, a eficácia e os benefícios da redenção foram sucessivamente comunicados aos eleitos, em todas as eras, desde o começo do mundo, nas promessas, tipos e sacrifícios em que Cristo foi revelado.</p>
+      <p><span class="marcador">7.</span> Cristo, na obra de mediação, age de acordo com suas duas naturezas, cada uma delas atuando como lhe é próprio. Mesmo assim, em razão da unidade de pessoa, aquilo que é próprio de uma natureza às vezes é atribuído à pessoa de Cristo pelo nome de sua outra natureza.</p>
+      <p><span class="marcador">8.</span> Cristo certamente aplica e comunica eficazmente a redenção eterna, para todos quantos Ele a obteve: fazendo intercessão por eles; unindo-os a si mesmo por seu Espírito; revelando-lhes o mistério da salvação; persuadindo-os a crer e obedecer; governando os corações deles; e vencendo todos os inimigos deles, por seu poder e sabedoria infindos, e tudo por sua graça livre e soberana.</p>
+      <p><span class="marcador">9.</span> Este ofício de mediador entre Deus e os homens cabe exclusivamente a Cristo, que é profeta, sacerdote e rei da Igreja de Deus; e nem em parte nem totalmente pode ser transferido de Cristo para qualquer outrem.</p>
+      <p><span class="marcador">10.</span> Este número e ordem de ofícios é necessário. Precisamos de seu ofício profético, por causa de nossa ignorância. Por causa de nossa alienação de Deus, precisamos de seu ofício sacerdotal para nos reconciliar e apresentar aceitáveis a Deus. E, para nosso resgate e segurança, contra nossos adversários espirituais, precisamos de seu ofício real.</p>
+      <p class="refs">Referências: Is 42.1; 1Pe 1.19,20; At 3.22; Hb 5.5,6; Sl 2.6; Lc 1.33; Ef 1.22,23; Hb 1.2; At 17.31; Is 53.10; Jo 17.6; Rm 8.30; Jo 1.14; Gl 4.4; Rm 8.3; Hb 2.14,16,17; 4.15; Mt 1.22,23; Lc 1.27,31,35; Rm 9.5; 1Tm 2.5; Sl 45.7; At 10.38; Jo 3.34; Cl 2.3; 1.19; Hb 7.26; Jo 1.14; Hb 7.22; 5.5; Jo 5.22,27; Mt 28.18; At 2.36; Sl 40.7,8; Hb 10.5-10; Jo 10.18; Gl 4.4; Mt 3.15; Gl 3.13; Is 53.6; 1Pe 3.18; 2Co 5.21; Mt 26.37,38; Lc 22.44; Mt 27.46; At 13.37; 1Co 15.3,4; Jo 20.25,27; Mc 16.19; At 1.9-11; Rm 8.34; Hb 9.24; At 10.42; Rm 14.9,10; At 1.11; 2Pe 2.4; Hb 9.14; 10.14; Rm 3.25,26; Jo 17.2; Hb 9.15; 1Co 10.4; Hb 4.2; 1Pe 1.10,11; Ap 13.8; Hb 13.8; Jo 3.13; At 20.28; Jo 6.37; 10.15,16; 17.9; Rm 5.10; Ef 1.9; 1Jo 5.20; Rm 8.9,14; Sl 110.1; 1Co 15.25,26; Jo 3.8; Ef 1.8; 1Tm 2.5; Jo 1.18; Cl 1.21; Gl 5.17; Jo 16.8; Sl 110.3; Lc 1.74,75.</p>
+    </section>
+
+    <section class="capitulo" id="cap9">
+      <p class="num">Capítulo 9</p>
+      <h2>O Livre Arbítrio</h2>
+      <p><span class="marcador">1.</span> Deus dotou a vontade humana com a liberdade e o poder natural de agir por escolha, sem ser forçada ou predeterminada por alguma necessidade natural para fazer o bem ou o mal.</p>
+      <p><span class="marcador">2.</span> O homem, em seu estado de inocência, tinha a liberdade e o poder de querer e fazer aquilo que era bom e agradável a Deus. Essa, porém, era uma condição mutável, pois o homem podia decair dessa liberdade de poder.</p>
+      <p><span class="marcador">3.</span> Com a queda no pecado, o homem perdeu completamente toda a sua habilidade volitiva para aquele bem espiritual que acompanha a salvação. Por isso, o homem natural é inteiramente adverso a esse bem, e está morto em pecados. Ele não é capaz de se converter por seu próprio esforço, e nem mesmo de se dispor a isso.</p>
+      <p><span class="marcador">4.</span> Quando Deus converte um pecador, e o transfere para o estado de graça, Ele o liberta da sua escravidão natural do pecado, e, somente pela graça, o habilita a livremente querer e fazer aquilo que é espiritualmente bom. Mesmo assim, por causa de certas corrupções que permanecem, o homem redimido não faz o bem perfeitamente e nem deseja somente aquilo que é bom, mas também o que é mau.</p>
+      <p><span class="marcador">5.</span> Somente no estado de glória a vontade do homem será transformada, perfeita e imutavelmente; e então será livre para fazer apenas o bem.</p>
+      <p class="refs">Referências: Mt 17.12; Tg 1.14; Dt 30.19; Ec 7.29; Gn 3.6; Rm 8.7; 5.6; Ef 2.1,5; Tt 3.3-5; Jo 6.44; Cl 1.13; Jo 8.36; Fp 2.13; Rm 7.15,18,19,21,23; Ef 4.13.</p>
+    </section>
+
+    <section class="capitulo" id="cap10">
+      <p class="num">Capítulo 10</p>
+      <h2>O Chamado Eficaz</h2>
+      <p><span class="marcador">1.</span> Aqueles a quem Deus predestinou para a vida, Ele se agrada em chamar eficazmente, no tempo aceitável e por Ele mesmo determinado; por meio de sua Palavra e de seu Espírito; do estado natural de pecado e morte, para a graça e a salvação por Jesus Cristo. Isso Deus faz iluminando-lhes a mente de maneira espiritual e salvadora; tirando-lhes o coração de pedra e dando-lhes um coração de carne; renovando-lhes a vontade e, pela sua onipotência, predispondo-os para o bem e trazendo-os irresistivelmente para Jesus Cristo. No entanto, eles vêm a Cristo espontânea e livremente, porque a graça de Deus lhes dispõe o coração para isso.</p>
+      <p><span class="marcador">2.</span> A chamada eficaz é resultante da graça especial e gratuita de Deus, e não de algo que de antemão seja visto no homem. Por estar morta em pecados e transgressões, a criatura mantém-se totalmente passiva, até que, na chamada eficaz, ela seja vivificada e renovada pelo Espírito Santo.</p>
+      <p><span class="marcador">3.</span> As crianças que morrem na infância, se eleitas, são regeneradas e salvas por Cristo, através do Espírito, que obra quando, onde e como lhe agrada. Do mesmo modo são salvas todas as outras pessoas incapazes de serem chamadas exteriormente, pelo ministério da Palavra.</p>
+      <p><span class="marcador">4.</span> Outros, não eleitos, podem ser chamados pelo ministério da Palavra, e desfrutar de algumas operações comuns do Espírito Santo. Contudo, por não serem eficazmente trazidos a Cristo, pelo Pai, eles não desejam nem podem realmente vir a Cristo; e, portanto, não podem ser salvos.</p>
+      <p class="refs">Referências: Rm 8.30; 11.7; Ef 1.10,11; 2Ts 2.13,14; Ef 2.1-6; At 26.18; Ef 1.17,18; Ez 36.26; Dt 30.6; Ef 1.19; Sl 110.3; 2Tm 1.9; Ef 2.8; 1Co 2.14; Ef 2.5; Jo 5.25; Ef 1.19,20; Jo 3.3,5,6; 3.8; Mt 22.14; 13.20,21; Hb 6.4,5; Jo 6.44,45,65; 1Jo 2.24,25; At 4.12; Jo 4.22; 17.3.</p>
+    </section>
+
+    <section class="capitulo" id="cap11">
+      <p class="num">Capítulo 11</p>
+      <h2>A Justificação</h2>
+      <p><span class="marcador">1.</span> Aqueles a quem Deus chama eficazmente, Ele também os justifica, gratuitamente; não por infundir-lhes justiça, mas perdoando-lhes os pecados, considerando-os e aceitando-os como pessoas justas; não por coisa alguma realizada neles ou por eles mesmos feita, mas unicamente por consideração a Cristo; não por imputar-lhes como justiça a fé, o ato de crer, ou qualquer outra obediência evangélica, mas por imputar-lhes a obediência ativa de Cristo e sua obediência passiva, como total e única justiça deles, que recebem a Cristo e nEle descansam, pela fé, e esta fé, não a tem de si mesmos, é Dom de Deus.</p>
+      <p><span class="marcador">2.</span> A fé, assim recebendo e apoiando-se em Cristo e sua justiça, é o único instrumento de justificação. Porém, ela não está sozinha na pessoa justificada: está sempre acompanhada de todas as outras graças salvadoras; e não é uma fé morta, pois atua pelo amor.</p>
+      <p><span class="marcador">3.</span> Pela sua obediência e morte, Cristo pagou plenamente a dívida de todos os que são justificados. A favor destes, pelo sacrifício de si mesmo, no sangue da sua cruz, Ele deu satisfação adequada, verdadeira e plena à justiça de Deus. O Pai voluntariamente concedeu Cristo, e livremente aceitou a obediência de Cristo e o seu cumprimento da Lei, em substituição, a favor dos que seriam justificados, sem que neles houvesse mérito algum. Portanto, justificação advém exclusivamente da graça gratuita, para que tanto a justiça rigorosa como a abundante graça de Deus possam ser glorificadas na justificação de pecadores.</p>
+      <p><span class="marcador">4.</span> Desde toda eternidade, Deus decretou justificar a todos os eleitos. Vindo a plenitude do tempo, Cristo morreu pelos pecados e ressuscitou para a justificação deles. Entretanto, os eleitos não são justificados individualmente enquanto o Espírito Santo não lhes aplica, em tempo oportuno, a pessoa de Cristo e os benefícios de sua obra.</p>
+      <p><span class="marcador">5.</span> Deus continua a perdoar os pecados daqueles que são justificados. Embora jamais possam decair do estado de justificação, eles, no entanto, podem incorrer no desagrado paternal de Deus, por causa de seus pecados. E, nesse estado, eles geralmente não podem desfrutar da luz da presença de Deus, até que se humilhem, confessem o seu pecado, peçam perdão e renovem a sua fé e arrependimento.</p>
+      <p><span class="marcador">6.</span> A justificação dos crentes, no Antigo Testamento, em todos estes aspectos, foi igual à justificação dos crentes no Novo Testamento.</p>
+      <p class="refs">Referências: Rm 3.24; 8.30; 4.5-8; Ef 1.7; 1Co 1.30,31; Rm 5.17-19; Fp 3.8,9; Ef 2.8-10; Jo 1.12; Rm 5.17; Rm 3.28; Gl 5.6; Tg 2.17,22,26; Hb 10.14; 1Pe 1.18,19; Is 53.5,6; Rm 8.32; 2Co 5.21; Rm 3.26; Ef 1.6,7; 2.7; Gl 3.8; 1Pe 1.2; 1Tm 2.6; Rm 4.25; Cl 1.21,22; Tt 3.4-7; Mt 6.12; 1Jo 1.7,9; Jo 10.28; Sl 89.31-33; Sl 32.5; 51; Mt 26.75; Gl 3.9; Rm 4.22-24.</p>
+    </section>
+
+    <section class="capitulo" id="cap12">
+      <p class="num">Capítulo 12</p>
+      <h2>A Adoção</h2>
+      <p><span class="marcador">1.</span> Em seu único Filho, Jesus Cristo, e, por causa dEle, Deus é servido fazer participantes da graça da adoção todos quantos são justificados. Por essa graça eles são recebidos no número dos filhos de Deus, e desfrutam das liberdades e privilégios dessa condição; recebem sobre si o nome de Deus; recebem o espírito de adoção; têm acesso com ousadia ao trono de graça, e clamam Aba, Pai; recebem compaixão, proteção, e a provisão de suas necessidades. E são castigados por Deus, como por um pai; porém, jamais são lançados fora, pois estão selados para o dia da redenção. E herdam as promessas, na qualidade de herdeiros da salvação eterna.</p>
+      <p class="refs">Referências: Ef 1.5; Gl 4.4,5; Jo 1.12; Rm 8.17; 2Co 6.18; Ap 3.12; Rm 8.15; Gl 4.6; Ef 2.18; Sl 103.13; Pv 14.26; 1Pe 5.7; Hb 12.6; Is 54.8,9; Lm 3.31; Ef 4.30; Hb 1.14; 6.12.</p>
+    </section>
+
+    <section class="capitulo" id="cap13">
+      <p class="num">Capítulo 13</p>
+      <h2>A Santificação</h2>
+      <p><span class="marcador">1.</span> Os que estão unidos a Cristo, tendo sido chamados eficazmente e regenerados, possuem agora um novo coração e um novo espírito, criados nele por mérito da morte e da ressurreição de Cristo; e, por esse mesmo mérito, são mais e mais santificados individualmente, pela atuação da Palavra e do Espírito de Cristo neles habitando. O domínio de tudo que é pecado, sobre eles, é destruído; as suas várias concupiscências vão sendo sempre mais enfraquecidas e mortificadas; e os crentes mais e mais são vivificados e fortalecidos, em todas as graças salvadoras, para praticarem toda a verdadeira santidade, sem a qual ninguém verá o Senhor.</p>
+      <p><span class="marcador">2.</span> A santificação abrange o homem todo, ainda que imperfeita enquanto nesta vida. Em toda parte ainda permanecem alguns resíduos de corrupção, dos quais provém uma guerra irreconciliável: a carne militando contra o Espírito, e o Espírito militando contra a carne.</p>
+      <p><span class="marcador">3.</span> Nesta guerra, embora a corrupção remanescente possa muito prevalecer, por algum tempo, o contínuo suprimento de força, pelo Espírito de Cristo, santificador, faz com que a parte regenerada afinal vença. E, desse modo, os santos cresçam em graça, aperfeiçoando a sua santidade no temor de Deus e esforçando-se por viver uma vida piedosa, em obediência evangélica a todos os mandamentos que Cristo lhes prescreveu em sua Palavra.</p>
+      <p class="refs">Referências: At 20.32; Rm 6.5,6; Jo 17.17; Ef 3.16-19; 1Ts 5.21-23; Rm 6.14; Gl 5.24; Cl 1.11; 2Co 7.1; Hb 12.14; 1Ts 5.23; Rm 7.18,23; Gl 5.17; 1Pe 2.11; Rm 7.23; 6.14; Ef 4.15,16; 2Co 3.18; 7.1.</p>
+    </section>
+
+    <section class="capitulo" id="cap14">
+      <p class="num">Capítulo 14</p>
+      <h2>A Fé Salvadora</h2>
+      <p><span class="marcador">1.</span> A graça de fé é uma obra do Espírito de Cristo nos corações, e por ela os eleitos são habilitados a crer para a salvação de suas almas. Normalmente essa obra é lavrada pelo ministério da Palavra de Deus. E com a Palavra, a administração do Batismo, a Ceia do Senhor, a oração e outros meios designados por Deus, a fé é aumentada e fortalecida.</p>
+      <p><span class="marcador">2.</span> Por esta fé o cristão crê ser verdadeiro tudo quanto é revelado na Palavra, a qual se reveste da autoridade do próprio Deus. Reconhecendo tudo isso, o cristão é capacitado a confiar sua alma irrestritamente à verdade assim crida; e a reagir coerentemente, segundo a índole de cada passagem em particular: prestando obediência aos mandamentos; tremendo ante as ameaças; e abraçando as promessas de Deus para esta vida e a que há de ser. Mas os atos mais importantes da fé salvadora relacionam-se diretamente a Cristo: aceitar a Cristo, recebê-lo, e confiar exclusivamente nEle para a justificação, a santificação e a vida eterna, conforme as disposições do pacto da graça.</p>
+      <p><span class="marcador">3.</span> Esta fé pode ter graduações diferentes, ser mais forte ou mais fraca. No entanto, assim como as demais graças salvadoras, e mesmo se for pequeníssima, ela é de um tipo e de uma natureza diferentes daquela fé e da graça comum que os seguidores professos possuem. Por isso, mesmo que seja muitas vezes atacada e enfraquecida, a fé salvadora sempre alcança a vitória. Ela existe em muitas pessoas, crescendo para a plena certeza da esperança, mediante Cristo, que é o autor e também o consumador da nossa fé.</p>
+      <p class="refs">Referências: 2Co 4.13; Ef 2.8; Rm 10.14,17; Lc 17.5; 1Pe 2.2; At 20.32; At 24.14; Sl 19.7-10; 119.72; 2Tm 1.12; Jo 15.14; Is 66.2; Hb 11.13; Jo 1.12; At 16.31; Gl 2.20; At 15.11; Hb 5.13,14; Mt 6.30; Rm 4.19,20; 2Pe 1.1; Ef 6.16; 1Jo 5.4,5; Hb 6.11,12; Cl 2.2; Hb 12.2.</p>
+    </section>
+
+    <section class="capitulo" id="cap15">
+      <p class="num">Capítulo 15</p>
+      <h2>O Arrependimento para Vida e Salvação</h2>
+      <p><span class="marcador">1.</span> Há entre os eleitos aqueles cuja conversão não se dá senão após uma certa idade, depois de eles terem vivido algum tempo em seu estado natural e servido a vários prazeres e concupiscências. Mas Deus, ao chamá-lo eficazmente, concede-lhes o arrependimento para vida.</p>
+      <p><span class="marcador">2.</span> Não há quem faça o bem e que não peque; sob a força da tentação, mesmo as melhores pessoas podem cair em grandes pecados e provocações contra Deus. Foi por isso que Deus, no pacto da graça, providenciou misericordiosamente para que os crentes, caindo em pecado, sejam restaurados mediante o arrependimento para a salvação.</p>
+      <p><span class="marcador">3.</span> Este arrependimento salvador é uma graça evangélica, por intermédio da qual a pessoa, por obra do Espírito Santo, é levada a sentir os múltiplos males do seu pecado, e, com fé em Cristo, humilha-se por causa do pecado, com uma tristeza santa, ódio ao pecado e repugnância a si mesma, orando por perdão e fortalecimento na graça, com o propósito e o empenho de caminhar diante de Deus de um modo agradável em todas as coisas, com o auxílio do Espírito Santo.</p>
+      <p><span class="marcador">4.</span> Por trazermos conosco "o corpo desta morte", e as suas inclinações para o mal, o arrependimento deve continuar por toda a vida. Cada pessoa tem o dever de arrepender-se particularmente, de cada pecado seu de que tenha conhecimento.</p>
+      <p><span class="marcador">5.</span> Mediante Cristo, no pacto da graça, Deus fez provisão completa para que os crentes sejam preservados na salvação. Assim como não existe pecado tão pequeno que não mereça a condenação eterna, não existe pecado tão grande que possa trazer condenação sobre os que se arrependem. Isso torna necessária a pregação constante de arrependimento.</p>
+      <p class="refs">Referências: Tt 3.2-5; Ec 7.20; Lc 22.31,32; Zc 12.10; At 11.18; Ez 36.31; 2Co 7.11; Sl 119.6,128; Lc 19.8; 1Tm 1.13,15; Rm 6.23; Is 1.16-18; 55.7.</p>
+    </section>
+
+    <section class="capitulo" id="cap16">
+      <p class="num">Capítulo 16</p>
+      <h2>As Boas Obras</h2>
+      <p><span class="marcador">1.</span> Boas obras são somente aquelas que Deus ordenou em sua santa Palavra, e não as que os homens inventam, sem o respaldo da Palavra de Deus, movidos por um zelo cego ou por algum pretexto de boas intenções.</p>
+      <p><span class="marcador">2.</span> As boas obras, feitas em obediência aos mandamentos de Deus, são os frutos e a evidência de uma fé verdadeira e viva. Por meio delas os crentes demonstram a sua gratidão, fortalecem sua certeza de salvação, edificam seus irmãos, adornam sua profissão do evangelho, fazem calar os seus adversários e glorificam a Deus – pois somos feitura dEle, criados em Cristo Jesus para as boas obras.</p>
+      <p><span class="marcador">3.</span> A aptidão para as boas obras não advém dos próprios crentes, de modo algum; essa aptidão provém do Espírito de Cristo. Isso, porém, não significa que devam tornar-se negligentes, como se não tivessem a obrigação de cumprir um dever senão quando especialmente movidos pelo Espírito Santo. Pelo contrário, os cristãos devem ser diligentes e desenvolver a graça de Deus que neles há.</p>
+      <p><span class="marcador">4.</span> Mesmo os que conseguem prestar a maior obediência possível nesta vida estão longe de exceder e fazer mais do que o requerido por Deus; e estão muito aquém do dever que lhes cabe cumprir.</p>
+      <p><span class="marcador">5.</span> Por nossas melhores obras não podemos merecer junto a Deus o perdão do pecado ou a vida eterna, visto ser grande a desproporção entre nossas obras e a glória por vir, e infinita a distância entre nós e Deus. Se nossas obras são boas é porque procedem do Espírito. Contudo, à medida em que são desempenhadas por nós, essas obras vão sendo contaminadas, e mescladas a tanta fraqueza e imperfeição, que não podem suportar a severidade do julgamento divino.</p>
+      <p><span class="marcador">6.</span> Todavia, desde que os crentes, como pessoas, são aceitos por meio de Cristo, as suas obras também são aceitas em Cristo, mas isto não significa que nesta vida tais obras sejam totalmente irreprováveis e irrepreensíveis aos olhos de Deus. Antes, significa que, vendo-as em seu Filho, Deus se agrada em aceitar e recompensar aquilo que é sincero, apesar de realizado com muitas fraquezas e imperfeições.</p>
+      <p><span class="marcador">7.</span> As boas obras feitas por pessoas não regeneradas não procedem de um coração purificado pela fé; e, de acordo com a Palavra, não são feitas de maneira correta, nem com a finalidade correta, a glória de Deus. Portanto, essas obras são pecaminosas e não podem agradar a Deus, nem tornar uma pessoa apta para receber a graça de Deus. Contudo, a omissão de tais obras é ainda mais pecaminosa e ofensiva a Deus do que a sua prática.</p>
+      <p class="refs">Referências: Mq 6.8; Hb 13.21; Mt 15.9; Is 29.13; Tg 2.18-22; Sl 116.12,13; 1Jo 2.3,5; 2Pe 1.5-11; Mt 5.16; 1Tm 6.1; 1Pe 2.15; Fp 1.11; Ef 2.10; Rm 6.22; Jo 15.4,5; 2Co 3.5; Fp 2.13; 2.12; Hb 6.11,12; Jó 9.2,3; Gl 5.17; Lc 17.10; Rm 3.20; Ef 2.8,9; Rm 4.6; Gl 5.22,23; Is 64.6; Sl 143.2; 1Pe 2.5; Mt 25.21,23; Hb 6.10; 2Rs 10.30; 1Rs 21.27,29; Gn 4.5; Hb 11.4,6; 1Co 13.1; Mt 6.2,5; Am 5.21,22; Rm 9.16; Tt 3.5; Jó 21.14,15; Mt 25.41-43.</p>
+    </section>
+
+    <section class="capitulo" id="cap17">
+      <p class="num">Capítulo 17</p>
+      <h2>A Perseverança dos Santos</h2>
+      <p><span class="marcador">1.</span> Os que Deus aceitou no Amado, aqueles que foram chamados eficazmente e santificados por seu Espírito, esses não podem decair totalmente nem definitivamente do estado de graça. Antes, hão de perseverar até o fim e ser eternamente salvos, tendo em vista que os dons e a vocação de Deus são irrevogáveis. Ainda que muitas tormentas e dilúvios se levantem e se dêem contra eles, jamais poderão desarraigá-los da pedra fundamental em que estão firmados, pela fé.</p>
+      <p><span class="marcador">2.</span> Esta perseverança não depende de um livre-arbítrio da parte dos santos; mas, sim, decorre da imutabilidade do decreto da eleição, fluindo do amor gratuito e inalterável de Deus Pai, sobre a eficácia do mérito e da intercessão de Jesus Cristo; da união com Ele; do juramento de Deus; da habitação de seu Espírito e da semente de Deus dentro neles; da natureza do pacto da graça.</p>
+      <p><span class="marcador">3.</span> Levados pela tentação de Satanás e do mundo, ou pela negligência aos meios para a sua própria preservação, os santos podem incorrer em tristes pecados, e continuar em tais pecados, por algum tempo. Desse modo, eles caem em desagrado perante Deus e entristecem o seu Santo Espírito; vêm-se privados de bênçãos e confortos; têm os seus corações endurecidos e ferida a consciência; ofendem e escandalizam outras pessoas; e fazem vir sobre si mesmos os juízos de Deus, ainda neste mundo. Não obstante, eles renovarão o seu arrependimento, e serão preservados através da fé em Cristo Jesus, até o fim.</p>
+      <p class="refs">Referências: Jo 10.28,29; Fp 1.6; 2Tm 2.19; 1Jo 2.19; Sl 89.31,32; 1Co 11.32; Ml 3.6; Rm 8.30; 9.11,16; Rm 5.9,10; Jo 14.19; Hb 6.17,18; 1Jo 3.9; Jr 32.40; Mt 26.70,72,74; Is 64.5,9; Ef 4.30; Sl 51.10,12; 32.3,4; 2Sm 12.14; Lc 22.32,61,62.</p>
+    </section>
+
+    <section class="capitulo" id="cap18">
+      <p class="num">Capítulo 18</p>
+      <h2>A Certeza da Graça e da Salvação</h2>
+      <p><span class="marcador">1.</span> Os seguidores professos, e outras pessoas não-regeneradas, em vão podem enganar a si mesmos com falsas esperanças e presunções carnais, supondo gozar do favor de Deus e estar em um estado de salvação, pois essa esperança deles perecerá. Porém, os que realmente crêem no Senhor Jesus, e o amam sinceramente, procurando andar perante Ele em toda boa consciência, esses podem estar certos de que estão em um estado de graça nesta vida, e podem regozijar-se na esperança da glória de Deus.</p>
+      <p><span class="marcador">2.</span> Esta certeza não é uma mera persuasão teórica e presumível, baseada em uma esperança que pode falhar. Ela é uma certeza infalível de fé, alicerçada no sangue e na retidão de Cristo revelados no evangelho, bem como na evidência interior de certas graças do Espírito Santo, as quais recebem promessas de Deus. Baseia-se, igualmente, no testemunho do Espírito de adoção, que testifica com o nosso espírito que somos filhos de Deus. E esta certeza nos guarda, mantendo o nosso coração humilde e santo.</p>
+      <p><span class="marcador">3.</span> Esta certeza infalível de salvação não é uma parte essencial da fé cristã, pois um crente pode esperar muito tempo, e lutar contra muitas dificuldades, antes de alcançá-la. Contudo, não é necessária uma revelação especial para que o crente possa ter essa certeza. Sendo habilitado pelo Espírito Santo, o crente pode obtê-la através do uso correto dos meios apontados por Deus. Portanto, todo cristão tem o dever de procurar confirmar a sua vocação e eleição, com toda diligência, para que seu coração possa dilatar-se, em paz e alegria no Espírito Santo.</p>
+      <p><span class="marcador">4.</span> Os crentes verdadeiros podem ter a sua certeza de salvação abalada, diminuída ou interrompida, de diversas maneiras: por negligência na preservação dessa certeza; por caírem em algum pecado específico; por uma tentação súbita ou veemente; por Deus retirar de sobre eles a luz da sua presença. Contudo, eles jamais ficam destituídos da divina semente e da vida de fé, do amor de Cristo e dos irmãos, da sinceridade de coração e da consciência do dever. É a partir dessas graças, por obra do Espírito, que a certeza da salvação pode ser revificada, no devido tempo; e, mediante elas, os crentes são preservados de um total desespero.</p>
+      <p class="refs">Referências: Jó 8.13,14; Mt 7.22,23; 1Jo 2.3; 3.14,18,19,21,24; 5.13; Rm 5.2,5; Hb 6.11,19; 6.17,18; 2Pe 1.4,5,10,11; Rm 8.15,16; 1Jo 3.1-3; Is 50.10; Sl 88; 77.1-12; 1Jo 4.13; Hb 6.11,12; Rm 5.1,2,5; 14.17; Sl 119.32; Rm 6.1,2; Tt 2.11,12,14; Sl 51.8,12,14; 116.11; 77.7,8; 31.22; 30.7; 1Jo 3.9; Lc 22.32; Sl 42.5,11; Lm 3.26-31.</p>
+    </section>
+
+    <section class="capitulo" id="cap19">
+      <p class="num">Capítulo 19</p>
+      <h2>A Lei de Deus</h2>
+      <p><span class="marcador">1.</span> Deus outorgou a Adão uma lei de obediência, que lhe inscreveu no coração; e também um preceito particular, o de não comer do fruto da árvore do conhecimento do bem e do mal. Dessa maneira, Adão e toda sua posteridade ficaram compelidos a uma obediência pessoal, total, exata e perpétua, à lei. Deus prometeu vida como recompensa do cumprimento, e morte como castigo da quebra da lei, tendo dado ao homem o poder e a habilidade para guardá-la.</p>
+      <p><span class="marcador">2.</span> A mesma lei que uma vez foi inscrita no coração humano continuou a ser uma regra perfeita de justiça após a queda. E essa lei foi dada por Deus sobre o monte Sinai e inscrita em duas tábuas de pedra, na forma de dez mandamentos. Os quatro primeiros mandamentos contêm nossos deveres para com Deus, e, os outros seis mandamentos, nossos deveres para com os homens.</p>
+      <p><span class="marcador">3.</span> Além desta lei, comumente chamada de lei moral, Deus houve por bem dar leis cerimoniais ao povo de Israel, contendo diversas ordenanças simbólicas, prefigurando Cristo. As leis cerimoniais foram instituídas com vigência temporária, pois mais tarde seriam ab-rogadas por Jesus, o Messias e único Legislador.</p>
+      <p><span class="marcador">4.</span> Deus também deu diversas leis judiciais ao povo de Israel, que expiraram juntamente com o antigo Estado de Israel e agora não possuem caráter obrigatório; são válidas, no entanto, como um padrão moral de equidade coletiva.</p>
+      <p><span class="marcador">5.</span> Para sempre a lei moral requer obediência de todos, tanto de pessoas justificadas quanto das demais. E isto não apenas por causa do assunto de que trata essa lei, mas, também, por causa da autoridade de Deus, o Criador, que a impôs. No evangelho, Cristo de modo nenhum dissolve a lei, antes confirma a sua obrigatoriedade.</p>
+      <p><span class="marcador">6.</span> Embora os verdadeiros crentes não estejam debaixo da lei (como num pacto de obras), para serem justificados ou condenados por ela, mesmo assim a lei é de grande utilidade para eles, bem como para outras pessoas. Isso porque a lei, como uma regra de vida, lhes informa da vontade de Deus e do dever que lhes cabe, dirigindo e constrangendo-os a caminhar segundo esse dever. A lei também descobre as contaminações pecaminosas da natureza humana, para que eles possam vir a ter uma maior convicção, humilhação e ódio pelo pecado, além de uma visão mais clara de sua necessidade de Cristo. Da mesma forma, a lei é útil para restringir as corrupções dos regenerados, pois proíbe o pecado.</p>
+      <p><span class="marcador">7.</span> Os usos da lei, acima mencionados, não são contrários à graça do evangelho; antes, concordam docemente com ela, à medida em que o Espírito de Cristo conquista a vontade do homem e o capacita a fazer, espontânea e alegremente, aquilo que a vontade de Deus, revelada na lei, requer que seja feito.</p>
+      <p class="refs">Referências: Gn 2.16,17; Ec 7.29; Rm 10.5; Gl 3.10,12; Rm 2.14,15; Dt 10.4; Hb 10.1; Cl 2.17; 1Co 5.7; Cl 2.14,16,17; Ef 2.14,16; 1Co 9.8-10; Rm 13.8-10; Tg 2.8,10-12; Mt 5.17-19; Rm 3.31; Rm 6.14; Gl 2.16; Rm 8.1; 10.4; Rm 3.20; 7.7-25; Rm 6.12-14; 1Pe 3.8-13; Gl 3.21; Ez 36.27.</p>
+    </section>
+
+    <section class="capitulo" id="cap20">
+      <p class="num">Capítulo 20</p>
+      <h2>O Evangelho e a Extensão de Sua Graça</h2>
+      <p><span class="marcador">1.</span> O pacto das obras foi quebrado pelo pecado e se tornou inútil para conduzir à vida. Mas Deus foi servido prometer Cristo, o descendente de mulher, como o meio de chamar os eleitos e gerar neles fé e o arrependimento. Nesta promessa, a essência do evangelho foi revelada.</p>
+      <p><span class="marcador">2.</span> Esta promessa, referente a Cristo e à salvação através dEle, somente é revelada pela Palavra de Deus. As obras da criação ou da providência, bem como a luz da natureza, não fazem mais do que uma apresentação genérica e obscura de Cristo e da graça através dEle.</p>
+      <p><span class="marcador">3.</span> A revelação do evangelho a pecadores é devida unicamente à vontade soberana e ao beneplácito de Deus. Consequentemente, em todas as eras, a pregação do evangelho tem sido feita em grande variedade de extensão ou limitação, a indivíduos e a nações, de acordo com o conselho da vontade de Deus.</p>
+      <p><span class="marcador">4.</span> O evangelho é o único meio externo de revelação de Cristo e da graça salvadora, e, como tal, é abundantemente suficiente para isso. No entanto, para que homens que estão mortos em transgressões possam nascer de novo, faz-se necessária, também, uma obra efetiva e insuperável do Espírito Santo, em cada parte da alma. Sem esta obra do Espírito Santo não há outros meios de produzir a conversão a Deus.</p>
+      <p class="refs">Referências: Gn 3.15; Ap 13.8; Rm 1.17; 10.14,15,17; Pv 29.18; Is 25.7; 60.2,3; Sl 147.20; At 16.7; Rm 1.18-32; Sl 110.3; 1Co 2.14; Ef 1.19,20; Jo 6.44; 2Co 4.4,6.</p>
+    </section>
+
+    <section class="capitulo" id="cap21">
+      <p class="num">Capítulo 21</p>
+      <h2>A Liberdade Cristã e Liberdade de Consciência</h2>
+      <p><span class="marcador">1.</span> A liberdade que Cristo comprou para os crentes, no evangelho, consiste na libertação da culpa do pecado, da ira condenatória de Deus, do rigor e da maldição da lei; e consiste na libertação dos crentes deste mundo perverso, da escravidão a Satanás, do domínio do pecado, da malignidade das aflições, do medo e do aguilhão da morte, da vitória da sepultura, e da perdição eterna. Consiste no livre acesso a Deus, no prestar-lhe uma obediência não suscitada por medo escravizador; e, sim, por amor, como o de uma criança, voluntariamente.</p>
+      <p><span class="marcador">2.</span> Somente Deus é Senhor da consciência, e Ele a liberou das doutrinas e mandamentos de homens que entrem em contradição com a Palavra ou que não estejam contidos nela. Por isso, acreditar em tais doutrinas ou obedecer tais mandamentos, por causa da consciência, é trair a verdadeira liberdade de consciência.</p>
+      <p><span class="marcador">3.</span> Os que praticam algum pecado ou alimentam qualquer desejo pecaminoso, a pretexto da liberdade cristã, pervertem o desígnio principal da graça do evangelho, para destruição de si mesmos.</p>
+      <p class="refs">Referências: Gl 3.13; 1.4; At 26.18; Rm 8.3,28; 1Co 15.54-57; 2Ts 1.10; Rm 8.15; Lc 1.73-75; 1Jo 4.18; Gl 3.9,14; Jo 7.38,39; Hb 10.19-21; Tg 4.12; Rm 14.14; At 4.19; 5.29; 1Co 7.23; Mt 15.9; Cl 2.20,22,23; 1Co 3.5; 2Co 1.24; Rm 6.1,2; Gl 5.13; 2Pe 2.18,21.</p>
+    </section>
+
+    <section class="capitulo" id="cap22">
+      <p class="num">Capítulo 22</p>
+      <h2>O Culto Religioso e o Dia do Senhor</h2>
+      <p><span class="marcador">1.</span> A luz da natureza mostra que existe um Deus, que tem senhorio e soberania sobre todos, e que, portanto, deve ser temido, amado, louvado, invocado, crido e servido, de todo o coração. Mas a maneira aceitável de se cultuar o Deus verdadeiro é aquela instituída por Ele mesmo, para que Deus não seja adorado de acordo com as imaginações e invenções humanas, nem por meio de qualquer representação visível ou qualquer outro modo não descrito nas Sagradas Escrituras.</p>
+      <p><span class="marcador">2.</span> A adoração religiosa deve ser dada a Deus – Pai, Filho, Espírito Santo – e somente a Ele: não a anjos, santos ou qualquer outra criatura. E, desde a queda, não sem um mediador, nem por mediação de qualquer outro, senão Cristo, apenas.</p>
+      <p><span class="marcador">3.</span> A oração com ações de graças é requerida por Deus, de todos os homens. Contudo, para ser aceitável, deve ser feita em nome do Filho, com a ajuda do Espírito, de acordo com a vontade de Deus; com discernimento, reverência, humildade, fervor, fé, amor e perseverança.</p>
+      <p><span class="marcador">4.</span> A oração deve rogar por coisas lícitas, e por toda sorte de pessoas, vivas ou que ainda viverão; mas não pelos mortos, nem por pessoas que se sabe terem cometido o "pecado para morte".</p>
+      <p><span class="marcador">5.</span> A leitura das Escrituras; a pregação e o ouvir da Palavra de Deus; o ensino e a advertência mútua; o louvor, com salmos, hinos e cânticos espirituais; a administração do batismo, e a Ceia do Senhor: todos são partes da adoração religiosa, que devem ser cumpridas em obediência a Deus, com entendimento, fé, reverência e temor piedoso.</p>
+      <p><span class="marcador">6.</span> Agora, no evangelho, nem a oração nem qualquer outra parte da adoração religiosa está relacionada a um lugar específico. Deus deve ser adorado em todo lugar, em espírito e em verdade; na privacidade familiar, diariamente; e em secreto, cada pessoa individualmente; e muito mais solenemente nos cultos públicos.</p>
+      <p><span class="marcador">7.</span> Por instituição divina, é uma lei universal da natureza que uma proporção de tempo seja separada para a adoração a Deus. Por isso, em sua Palavra, Deus determinou que um dia em cada sete lhe seja santificado, como dia de descanso. Desde o começo do mundo, até a ressurreição de Cristo, esse dia era o último da semana; e, desde a ressurreição de Cristo, foi mudado para o primeiro dia da semana, que é chamado "Dia do Senhor". A guarda desse dia como sábado cristão deve continuar até o fim do mundo.</p>
+      <p><span class="marcador">8.</span> O dia do descanso é santificado ao Senhor quando os homens preparam devidamente os seus corações para esse dia, quando não apenas obedecem a um descanso consagrado, durante o dia todo, de seus próprios trabalhos e recreações, mas também ocupam o tempo todo em exercício de adoração a Deus, seja em particular ou em público, e deveres de necessidade e de misericórdia.</p>
+      <p class="refs">Referências: Jr 10.7; Mc 12.33; Dt 12.32; Êx 20.4-6; Mt 4.9,10; Jo 4.23; 28.19; Rm 1.25; Cl 2.18; Ap 19.10; Jo 14.6; 1Tm 2.5; Sl 95.1-7; 65.2; Jo 14.13,14; Rm 8.26; 1Jo 5.14; 1Co 14.16,17; 1Tm 2.1,2; 2Sm 7.29; 2Sm 12.21-23; 1Jo 5.16; 1Tm 4.13; 2Tm 4.2; Lc 8.18; Cl 3.16; Ef 5.19; Mt 28.19,20; 1Co 11.26; Et 4.16; Jl 2.12; Jo 4.21; Ml 1.11; 1Tm 2.8; At 10.2; Mt 6.11; Sl 55.17; Mt 6.6; Hb 10.25; At 2.42; Êx 20.8; 1Co 16.1,2; At 20.7; Ap 1.10; Is 58.13; Ne 13.15-22; Mt 12.1-13.</p>
+    </section>
+
+    <section class="capitulo" id="cap23">
+      <p class="num">Capítulo 23</p>
+      <h2>Juramentos Legítimos e Votos</h2>
+      <p><span class="marcador">1.</span> O juramento legítimo é também um ato de adoração religiosa, pelo qual a pessoa, jurando em verdade, justiça e discernimento, invoca solenemente a Deus como testemunha daquilo que foi jurado; e para que julgue a pessoa de acordo com a veracidade ou falsidade de seu juramento.</p>
+      <p><span class="marcador">2.</span> O único nome pelo qual se deve jurar é o nome de Deus, que deve ser usado com santo temor e reverência. No entanto, a Palavra de Deus autoriza o juramento, quando para decidir assuntos de grande importância e peso, para uma confirmação da verdade, e para encerrar contendas. Por conseguinte, se a autoridade civil exige um juramento, e se este é legítimo, deve ser prestado.</p>
+      <p><span class="marcador">3.</span> Qualquer pessoa que tome um juramento autorizado pela Palavra de Deus, deve considerar devidamente as implicações de um ato tão solene, para que nada afirme senão aquilo que ela sabe que é verdade.</p>
+      <p><span class="marcador">4.</span> O juramento deve ser prestado no sentido claro e explícito das palavras, sem equívocos e sem restrições mentais.</p>
+      <p><span class="marcador">5.</span> O voto não deve ser feito a criatura alguma, mas somente a Deus; e deve ser feito e cumprido com todo cuidado e fidelidade religiosa. Porém, os votos monásticos católico-romanos não passam de armadilhas supersticiosas e iníquas, com as quais cristão nenhum deve embaraçar-se.</p>
+      <p class="refs">Referências: Êx 20.7; Dt 10.20; Jr 4.2; 2Cr 6.22,23; Mt 5.34,37; Tg 5.12; Hb 6.16; 2Co 1.23; Ne 13.25; Lv 19.12; Jr 23.10; Sl 24.4; Sl 76.11; Gn 28.20-22; 1Co 7.2,9; Mt 19.11; Ef 4.28.</p>
+    </section>
+
+    <section class="capitulo" id="cap24">
+      <p class="num">Capítulo 24</p>
+      <h2>O Magistrado Civil</h2>
+      <p><span class="marcador">1.</span> Deus, o Senhor supremo e Rei de todo o mundo, ordenou que houvesse magistrados civis, para lhe estarem sujeitos e governarem sobre o povo, para o bem público e para a glória de Deus. E para que desempenhem essa função, Deus os armou com o poder da espada, para defesa e o encorajamento daqueles que fazem o bem, e para a punição dos malfeitores.</p>
+      <p><span class="marcador">2.</span> Quando chamado para isso, é lícito que o cristão aceite e execute o ofício do Magistrado. No desempenho desse ofício, ele deve especialmente manter a justiça e a paz, de acordo com todas as leis de cada comunidade.</p>
+      <p><span class="marcador">3.</span> Visto que os magistrados são instituídos por Deus, requer-se de nós a obediência, no Senhor, a todas as coisas lícitas ordenadas pelas autoridades, não apenas por causa da punição, mas como dever de consciência. Devemos suplicar e orar pelos magistrados e todos os que estão investidos de autoridade.</p>
+      <p class="refs">Referências: Rm 13.1-4; 2Sm 23.3; Sl 82.3,4; Lc 3.14; Rm 13.5-7; 1Pe 2.17; 1Tm 2.1,2.</p>
+    </section>
+
+    <section class="capitulo" id="cap25">
+      <p class="num">Capítulo 25</p>
+      <h2>O Matrimônio</h2>
+      <p><span class="marcador">1.</span> O casamento é para ser entre um homem e uma mulher. Não é lícito ao homem ter mais de uma esposa, e nem à mulher ter mais de um marido ao mesmo tempo.</p>
+      <p><span class="marcador">2.</span> O casamento foi ordenado para o auxílio mútuo entre marido e mulher, para a propagação da humanidade por uma descendência legítima, e para impedir a impureza.</p>
+      <p><span class="marcador">3.</span> O casamento é lícito para todos os tipos de pessoas, desde que possam dar o seu consentimento racional. Porém, o dever dos cristãos é casarem-se somente no Senhor. Por isso os que temem a Deus e professam a verdadeira religião não devem casar-se com incrédulos ou idólatras.</p>
+      <p><span class="marcador">4.</span> Não devem casar-se pessoas entre as quais existam graus de parentesco ou consanguinidade que sejam proibidos na Palavra de Deus. As uniões incestuosas jamais poderão ser legitimadas por qualquer lei humana ou pelo consentimento das partes.</p>
+      <p class="refs">Referências: Gn 2.24; Ml 2.15; Mt 19.5,6; Gn 2.18; 1.28; 1Co 7.2,9; Hb 13.4; 1Tm 4.3; 1Co 7.39; Ne 13.25-27; Lv 18; Mc 6.18; 1Co 5.1.</p>
+    </section>
+
+    <section class="capitulo" id="cap26">
+      <p class="num">Capítulo 26</p>
+      <h2>A Igreja</h2>
+      <p><span class="marcador">1.</span> A Igreja universal (ou católica), que com respeito à obra interna do Espírito, e da verdade da graça, pode ser chamada invisível, consiste no número total dos eleitos que já foram, estão sendo, ou ainda serão chamados em Cristo, o Cabeça de todos. A Igreja é a esposa, o corpo e a plenitude daquele que é tudo em todos.</p>
+      <p><span class="marcador">2.</span> Todas as pessoas ao redor do mundo, que professam fé no evangelho e obediência a Deus, mediante Cristo, e que não destroem o seu testemunho com alguma doutrina fundamentalmente errada ou conversão profana: esses podem ser chamados de os santos, de que se compõe a igreja visível; e todas as congregações deviam ser constituídas de pessoas assim.</p>
+      <p><span class="marcador">3.</span> Mesmo as igrejas mais puras sobre a terra estão sujeitas a erros doutrinários e a comprometimentos. A despeito disso, porém, Cristo sempre teve e sempre terá um reino neste mundo, até o fim dos tempos. Esse reino é formado dos que nEle crêem e confessam o seu nome.</p>
+      <p><span class="marcador">4.</span> O Senhor Jesus Cristo é o Cabeça da Igreja. Por determinação do Pai, de uma maneira suprema e soberana, nEle está investido o poder de chamar, instituir, ordenar e governar a Igreja.</p>
+      <p><span class="marcador">5.</span> No exercício desse poder de que está investido, o Senhor Jesus chama a si aqueles que deste mundo lhe foram dados pelo Pai, através do ministério da Palavra, e por seu Espírito. E manda que as pessoas assim chamadas caminhem juntas, formando sociedades locais, as igrejas, para a edificação mútua e a devida performance do culto público que Ele requer dos seus neste mundo.</p>
+      <p><span class="marcador">6.</span> Os membros dessas igrejas são santos por chamamento, manifestando visivelmente e evidenciando a sua obediência ao chamado de Cristo, tanto por confessarem a Cristo, como, também, pelo seu modo de vida. Os chamados consentem voluntariamente em ter comunhão uns com os outros, de acordo com o mandato de Cristo.</p>
+      <p><span class="marcador">7.</span> De acordo com a mente de Cristo, declarada na Palavra, Deus deu a cada uma dessas igrejas todo poder e autoridade necessários ao desempenho da forma de adoração e de disciplina por Ele instituídas para a observância na igreja.</p>
+      <p><span class="marcador">8.</span> Uma igreja local, reunida e completamente organizada de acordo com a mente de Cristo, consiste de oficiais e membros. Os oficiais designados por Cristo serão escolhidos e consagrados pela igreja congregada. São eles os anciãos (ou bispos) e os diáconos; cabe-lhes especificamente a administração das ordenanças e o exercício do poder ou do dever com que foram instruídos.</p>
+      <p><span class="marcador">9.</span> O modo designado por Cristo para o chamamento de uma pessoa capacitada e dotada pelo Espírito Santo, ao ofício de bispo ou ancião da igreja, é a escolha pelo consenso da igreja. Os diáconos serão escolhidos por igual eleição e consagrados por oração e imposição de mãos.</p>
+      <p><span class="marcador">10.</span> A incumbência dos pastores é atender constantemente à obra de Cristo nas igrejas, no ministério da Palavra e da oração, zelando pelo bem espiritual das almas que lhes foram confiadas. As igrejas têm a incumbência de prestar todo o respeito que é devido aos seus ministros; e fazê-los participantes de todas as boas coisas materiais, de acordo com as possibilidades de cada igreja.</p>
+      <p><span class="marcador">11.</span> Embora a tarefa de serem diligentes na pregação da Palavra seja, por definição de ofício, uma incumbência dos bispos (os pastores) das igrejas, a pregação da Palavra não está confinada exclusivamente a eles. Outras pessoas, que tenham sido dotadas e preparadas pelo Espírito Santo, e que também tenham sido convocadas pela Igreja, podem e devem ocupar-se com a obra da pregação.</p>
+      <p><span class="marcador">12.</span> Todos os crentes têm a obrigação de congregar-se em igrejas locais, no local que lhes seja possível, e quando lhes seja possível. E todos os que são admitidos aos privilégios da comunhão na igreja estão também sujeitos à disciplina e ao governo da igreja, segundo a norma de Cristo.</p>
+      <p><span class="marcador">13.</span> Nenhum membro deve perturbar a ordem ou faltar às reuniões da igreja; e nem deve deixar de receber a ministração das ordenanças por causa de uma ofensa recebida de qualquer dos membros da igreja.</p>
+      <p><span class="marcador">14.</span> Os membros de cada igreja local devem orar continuamente pelo bem e pela prosperidade de todas as igrejas de Cristo, em todo lugar. E devem trabalhar para a expansão da Igreja, em todas as ocasiões, exercendo cada um os seus dons e graças.</p>
+      <p><span class="marcador">15.</span> Em caso de dificuldades ou divergências acerca de questões doutrinárias, ou do governo de igreja, muitas igrejas devem reunir-se em comunhão, mediante representantes, para considerar e opinar sobre o assunto de divergência. Contudo, essa assembleia de representantes não fica investida de poder eclesiástico algum, propriamente dito, nem de qualquer jurisdição sobre as igrejas que a constituem.</p>
+      <p class="refs">Referências: Hb 12.23; Cl 1.18; Ef 1.10,22,23; 5.23,27,32; Rm 1.7; 1Co 1.2; Ap 2-3; 18.2; 2Ts 2.11,12; Mt 16.18; Sl 72.17; 102.28; Ap 12.17; Cl 1.18; Mt 28.18-20; Ef 4.11,12; 2Ts 2.2-9; Jo 10.16; 12.32; Mt 28.20; 18.15-20; At 2.41,42; 5.13,14; 2Co 9.13; Mt 18.17,18; 1Co 5.4,5,13; 2Co 2.6-8; At 20.17,28; Fp 1.1; At 14.23; 1Tm 4.14; At 6.3,5,6; At 6.4; Hb 13.17; 1Tm 5.17,18; Gl 6.6,7; 2Tm 2.4; 1Tm 3.2; 1Co 9.6-14; At 11.19-21; 1Pe 4.10,11; 1Ts 5.14; 2Ts 3.6,14,15; Mt 18.15-17; Ef 4.2,3; Ef 6.18; Sl 122.6; 3Jo 8-10; Rm 16.1,2; At 15.2,4,6,22,23,25; 2Co 1.24; 1Jo 4.1.</p>
+    </section>
+
+    <section class="capitulo" id="cap27">
+      <p class="num">Capítulo 27</p>
+      <h2>A Comunhão dos Santos</h2>
+      <p><span class="marcador">1.</span> Todos os santos estão unidos a Jesus Cristo, o Cabeça, pelo Espírito e pela fé, e têm comunhão com Ele em suas graças, sofrimentos, morte, ressurreição e glória, muito embora isso não os torne uma só pessoa com Ele. Estamos unidos uns aos outros no amor, temos comunhão nos dons e nas graças de cada um; e temos a obrigação de cumprir os deveres públicos ou particulares que, de uma maneira ordeira, conduzam ao bem-estar comum.</p>
+      <p><span class="marcador">2.</span> Os santos, ao fazerem sua profissão de fé, comprometem-se a manter uma santa associação e comunhão para adorar a Deus e prestar outros serviços espirituais; também têm compromisso de socorrer uns aos outros em coisas materiais, de acordo com as habilidades e as necessidades de cada um. Esta comunhão deve especialmente ser exercida no âmbito familiar e nas igrejas; mas também deve ser estendida a toda a família da fé. Entretanto, a comunhão de uns com os outros, como santos, não destrói nem infringe o direito ou a propriedade de cada pessoa, seus bens e possessões.</p>
+      <p class="refs">Referências: 1Jo 1.3; Jo 1.16; Fp 3.10; Rm 6.5,6; Ef 4.15,16; 1Co 12.7; 3.21-23; 1Ts 5.11,14; Rm 1.12; 1Jo 3.17,18; Gl 6.10; Hb 10.24,25; 3.12,13; At 11.29,30; Ef 6.4; 1Co 12.14-27; At 5.4; Ef 4.28.</p>
+    </section>
+
+    <section class="capitulo" id="cap28">
+      <p class="num">Capítulo 28</p>
+      <h2>Batismo e Ceia do Senhor</h2>
+      <p><span class="marcador">1.</span> O Batismo e a Ceia do Senhor são ordenanças que foram instituídas de maneira explícita e soberana, pelo próprio Senhor Jesus – o único Legislador. Ele determinou que sejam continuadas em sua igreja estas ordenanças, até o fim do mundo.</p>
+      <p><span class="marcador">2.</span> Estas santas ordenanças devem ser ministradas somente por aqueles que para isso estejam qualificados, e que sejam chamados por um comissionamento de Cristo.</p>
+      <p class="refs">Referências: Mt 28.19,20; 1Co 11.26; Mt 28.19; 1Co 4.1.</p>
+    </section>
+
+    <section class="capitulo" id="cap29">
+      <p class="num">Capítulo 29</p>
+      <h2>Batismo</h2>
+      <p><span class="marcador">1.</span> O Batismo é uma ordenança do Novo Testamento, instituída por Jesus Cristo, para ser, para a pessoa batizada, um sinal de sua comunhão com Cristo, na sua morte e ressurreição; de sua união com Ele; da remissão dos pecados; da consagração da pessoa a Deus, através de Jesus Cristo, para viver e andar em novidade de vida.</p>
+      <p><span class="marcador">2.</span> Somente podem ser submetidas a esta ordenança as pessoas que de fato professam arrependimento para com Deus, fé e obediência ao Senhor Jesus.</p>
+      <p><span class="marcador">3.</span> O elemento externo a ser empregado nesta ordenança será a água, na qual a pessoa será batizada em nome do Pai, e do Filho, e do Espírito Santo.</p>
+      <p><span class="marcador">4.</span> Para a devida administração desta ordenança é necessária a imersão, ou seja, a submersão da pessoa na água.</p>
+      <p class="refs">Referências: Rm 6.3-5; Cl 2.12; Gl 3.27; Mc 1.4; Rm 6.4; Mc 16.16; At 8.36,37; 2.41; 8.12; 18.8; Mt 28.19,20; At 8.38; Mt 3.16; Jo 3.23.</p>
+    </section>
+
+    <section class="capitulo" id="cap30">
+      <p class="num">Capítulo 30</p>
+      <h2>A Ceia do Senhor</h2>
+      <p><span class="marcador">1.</span> A ceia do Senhor Jesus foi instituída por Ele, na mesma noite em que foi traído, para ser observada nas igrejas até o fim do mundo; a fim de lembrar perpetuamente e ser um testemunho do sacrifício de sua morte; para confirmar os crentes na fé; para promover a nutrição espiritual e o crescimento deles, em Cristo; e para ser um elo e um penhor da comunhão com Ele e de uns com os outros.</p>
+      <p><span class="marcador">2.</span> Nesta ordenança Cristo não é oferecido ao Pai, nem qualquer sacrifício real é feito, para remissão do pecado dos vivos ou dos mortos. A ceia é apenas um memorial do sacrifício único que Cristo fez de si mesmo, sobre a cruz e de uma vez por todas. O sacrifício católico-romano da missa é totalmente abominável e uma injúria ao sacrifício pessoal de Cristo.</p>
+      <p><span class="marcador">3.</span> No cumprimento desta ordenança, o Senhor Jesus determinou que seus ministros orem e abençoem os elementos, pão e vinho, separando-os do seu uso comum para uso sagrado.</p>
+      <p><span class="marcador">4.</span> Negar o cálice ao povo; adorar os elementos; levantar ou carregá-los perante o público, para adoração; e guardar os elementos para qualquer outra finalidade supostamente religiosa: tudo isso contradiz a natureza desta ordenança.</p>
+      <p><span class="marcador">5.</span> Os elementos exteriores desta ordenança, devidamente consagrados, possuem uma correlação com Cristo crucificado. De fato, embora os termos sejam apenas usados figuradamente, às vezes eles são chamados pelo nome das coisas que representam, isto é, o corpo e o sangue de Jesus Cristo, se bem que, em substância e em natureza, continuem sendo apenas pão e vinho, como eram antes.</p>
+      <p><span class="marcador">6.</span> A doutrina que ensina uma mudança de substância no pão e no vinho, comumente chamada de doutrina da transubstanciação, não somente é repugnante à Escritura, mas também ao senso comum e à razão.</p>
+      <p><span class="marcador">7.</span> De fato e em verdade, os que recebem exteriormente os elementos desta ordenança, desde que comungando dignamente, pela fé, recebem a Cristo crucificado e dEle se alimentam, bem como todos os benefícios de sua morte. Para os que crêem, o corpo e o sangue de Cristo estão presentes na ordenança, não de maneira corporal ou carnal, mas de modo espiritual.</p>
+      <p><span class="marcador">8.</span> As pessoas ignorantes e ímpias são indignas da mesa do Senhor, e não podem tomar parte nestes santos mistérios, sem que cometam um grande pecado contra Cristo.</p>
+      <p class="refs">Referências: 1Co 11.23-26; 10.16,17,21; Hb 9.25,26,28; 1Co 11.24; Mt 26.26,27; 1Co 11.23-26; Mt 26.26-28; Mt 15.9; Êx 20.4,5; 1Co 11.27; 11.26-28; At 3.21; Lc 24.6,39; 1Co 11.24,25; 1Co 10.16; 11.23-26; 2Co 6.14,15; 1Co 11.29; Mt 7.6.</p>
+    </section>
+
+    <section class="capitulo" id="cap31">
+      <p class="num">Capítulo 31</p>
+      <h2>O Estado do Homem Após a Morte; A Ressurreição dos Mortos</h2>
+      <p><span class="marcador">1.</span> Após a morte o corpo humano retorna ao pó e vê corrupção. A alma, porém, não morre nem dorme, porque possui subsistência imortal, retornando imediatamente para Deus, que a deu. As almas dos justos são aperfeiçoadas em santidade e recebidas no paraíso, onde estão com Cristo e contemplam a face de Deus, aguardando a plena redenção de seus corpos. As almas dos ímpios são lançadas no inferno, onde permanecem em tormentos e completa escuridão, guardadas para o juízo do grande dia.</p>
+      <p><span class="marcador">2.</span> No último dia, os santos que estiverem vivos não morrerão, mas serão transformados. Todos os mortos serão ressuscitados com os seus mesmos corpos, e não outros; porém, esses corpos terão propriedades diferentes das que anteriormente tinham; e serão novamente unidos às respectivas almas, para sempre.</p>
+      <p><span class="marcador">3.</span> Os corpos dos injustos serão ressuscitados para a desonra, pelo poder de Cristo. Os corpos dos justos serão ressuscitados para a honra, pelo Espírito, e serão conformados ao corpo de Jesus glorificado.</p>
+      <p class="refs">Referências: Gn 3.19; At 13.36; Ec 12.7; Lc 23.43; 2Co 5.1,6,8; Fp 1.23; Hb 12.23; Jd 6,7; 1Pe 3.19; Lc 16.23,24; 1Co 15.51,52; 1Ts 4.17; Jó 19.26,27; 1Co 15.42,43; At 24.15; Jo 5.28,29; Fp 3.21.</p>
+    </section>
+
+    <section class="capitulo" id="cap32">
+      <p class="num">Capítulo 32</p>
+      <h2>O Juízo Final</h2>
+      <p><span class="marcador">1.</span> Deus determinou um dia em que há de julgar o mundo com justiça, por meio de Jesus Cristo. A Ele todo poder e todo julgamento foram conferidos pelo Pai. Nesse dia, não somente os anjos apóstatas serão julgados; também as pessoas que viveram sobre a terra, todas comparecerão perante o tribunal de Cristo, para prestar conta de seus pensamentos, palavras e ações.</p>
+      <p><span class="marcador">2.</span> O propósito de Deus, ao estabelecer esse dia, consiste em manifestar a glória de sua misericórdia, na salvação eterna dos eleitos; e a glória de sua justiça, na punição eterna dos réprobos. Naquele dia os justos irão para a vida eterna na presença do Senhor e receberão como galardão eterno uma plenitude de alegria e glória. Mas os perversos serão lançados aos tormentos eternos e punidos com eterna destruição, banidos da face do Senhor e da glória do seu poder.</p>
+      <p><span class="marcador">3.</span> Cristo deseja que estejamos bem persuadidos de que haverá um dia de juízo, para que os homens se afastem do pecado, e para que os justos tenham maior consolação em suas adversidades. Ele também deseja que esse dia não seja conhecido dos homens, até que venha, a fim de que eles se despojem de toda confiança carnal e estejam sempre vigilantes, e que possam sempre estar preparados para dizer "Vem, Senhor Jesus, vem sem demora."</p>
+      <p class="refs">Referências: At 17.31; Jo 5.22,27; 1Co 6.3; Jd 6; 2Co 5.10; Ec 12.14; Mt 12.36; Rm 14.10,12; Mt 25.32-46; Rm 9.22,23; Mt 25.21,34; 2Tm 4.8; Mt 25.46; Mc 9.48; 2Ts 1.7-10; 2Co 5.10,11; 2Ts 1.5-7; Mc 13.35-37; Lc 12.35-40; Ap 22.20.</p>
+    </section>
+
+  </main>
+</div>
+
+<a href="#topo" class="topo-link" aria-label="Voltar ao topo">↑</a>
+
+  <!-- DOACAO e FOOTER -->
+  <section id="doacao">
+    <div class="wrap">
+      <div class="doacao-top">
+
+        <div class="doacao-col programacao">
+          <h3>Programações</h3>
+
+          <div class="prog-item">
+            <h4>Domingo</h4>
+            <p>10h30 <br>
+              Culto Matutino</p>
+          </div>
+
+          <div class="prog-item">
+            <h4>Quarta</h4>
+            <p>20:00 <br>
+              Reunião de Oração Online</p>
+          </div>
+
+
+        </div>
+
+        <div class="doacao-col contato-doacao">
+          <h3>Envie-nos um email:</h3>
+          <p class="email-destaque"><a href="mailto:contato@ibrjabaquara.com.br">[contato@ibrjabaquara.com.br]</a></p>
+
+          <h3>Encontre-nos aqui também:</h3>
+          <div class="redes-doacao">
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="rede whatsapp">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12.04 2.1c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.33 4.95L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.9-4.44 9.9-9.9s-4.44-9.88-9.91-9.88zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.09.81.83-3.01-.2-.31a8.19 8.19 0 1 1 6.94 3.83zm4.5-6.14c-.25-.12-1.45-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.12.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.23-.16-.48-.28z" />
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/ibrjabaquara?igsh=MXFpZTkxamMzZjh6cQ%3D%3D" target="_blank"
+              rel="noopener noreferrer" aria-label="Instagram" class="rede instagram">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.41.61.24 1.05.52 1.51.98.46.46.74.9.98 1.51.17.46.36 1.26.41 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.41 2.43a4.1 4.1 0 0 1-.98 1.51 4.1 4.1 0 0 1-1.51.98c-.46.17-1.26.36-2.43.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.41a4.1 4.1 0 0 1-1.51-.98 4.1 4.1 0 0 1-.98-1.51c-.17-.46-.36-1.26-.41-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.43.24-.61.52-1.05.98-1.51a4.1 4.1 0 0 1 1.51-.98c.46-.17 1.26-.36 2.43-.41C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.74-.35.34-.56.67-.74 1.13-.14.35-.3.87-.34 1.83-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.96.2 1.48.34 1.83.18.46.39.79.74 1.13.34.35.67.56 1.13.74.35.14.87.3 1.83.34 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.74.35-.34.56-.67.74-1.13.14-.35.3-.87.34-1.83.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.83a3.03 3.03 0 0 0-.74-1.13 3.03 3.03 0 0 0-1.13-.74c-.35-.14-.87-.3-1.83-.34-1.23-.06-1.58-.07-4.73-.07zm0 3.06a5.94 5.94 0 1 1 0 11.88 5.94 5.94 0 0 1 0-11.88zm0 1.8a4.14 4.14 0 1 0 0 8.28 4.14 4.14 0 0 0 0-8.28zm6.17-1.99a1.39 1.39 0 1 1-2.78 0 1.39 1.39 0 0 1 2.78 0z" />
+              </svg>
+            </a>
+            <a href="mailto:contato@ibrjabaquara.com.br" aria-label="E-mail" class="rede email">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2 .3v.3l8 5.4 8-5.4v-.3H4zm16 2.4-7.4 5a1 1 0 0 1-1.2 0L4 8.2v10.3h16V8.2z" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="pix-bloco">
+            <h3>Você pode contribuir financeiramente</h3>
+            <p class="pix-chave">PIX <strong>[inserir chave pix]</strong></p>
+            <ol>
+              <li>Abra o aplicativo do seu banco</li>
+              <li>Escolha a opção PIX e QR Code</li>
+              <li>Aponte a câmera do seu celular para o código</li>
+              <li>Insira o valor e confirme</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="doacao-col qrcode">
+          <div class="qr-placeholder">
+            <span>QR Code<br>do Pix</span>
+          </div>
+          <p class="qr-nota">Substitua pela imagem do QR gerado pelo seu banco</p>
+        </div>
+      </div>
+
+      <hr class="footer-rule">
+
+      <div class="footer-bottom">
+        <div class="footer-logo">
+          <img src="logo.png" alt="IBRJ">
+          <div class="footer-logo-texto">
+            <a href="index.html" alt="IBRJ" style="text-decoration: none;"><strong>Igreja
+                Batista<br>Reformada</strong><br><span>do
+                Jabaquara</span></a>
+          </div>
+        </div>
+        <p class="footer-copy">
+          © <span id="ano-footer"></span> Todos os direitos reservados | Igreja Batista Reformada de Jabaquara<br>
+          CNPJ: [inserir CNPJ] – [inserir endereço completo]
+        </p>
+        <a href="#" class="footer-privacidade">Privacidade e Termos</a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
