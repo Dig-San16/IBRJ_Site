@@ -78,8 +78,9 @@
 
     header nav a {
       color: aliceblue;
+      margin-right: 0;
       text-decoration: none;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       padding-bottom: 3px;
@@ -146,6 +147,8 @@
     header#cabecalho.scrolled {
       padding: 4px 20px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      background-color: rgba(22, 35, 45, 0.5);
+      /* define a opacidade, mesma cor do header, só com alpha */
     }
 
     header img {
@@ -568,47 +571,6 @@
       flex-wrap: wrap;
     }
 
-    .footer-logo {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-
-    .footer-logo .cruz {
-      width: 26px;
-      height: 26px;
-      fill: #eef2f5;
-    }
-
-    .footer-logo-texto {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-    }
-
-    .footer-logo-texto strong {
-      font-family: 'Fraunces', serif;
-      font-weight: 600;
-      font-size: 0.82rem;
-      color: #eef2f5;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .footer-logo-texto span {
-      font-size: 0.68rem;
-      color: #c9a565;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .footer-logo img {
-      height: 64px;
-      width: 64px;
-    }
-
     .footer-copy {
       font-size: 0.78rem;
       color: #8b98a0;
@@ -824,40 +786,15 @@
       </div>
 
       <hr class="footer-rule">
-
       <div class="footer-bottom">
-        <div class="footer-logo">
-          <img src="logo.png" alt="IBRJ">
-          <div class="footer-logo-texto">
-            <a href="index.html" alt="IBRJ" style="text-decoration: none;"><strong>Igreja
-                Batista<br>Reformada</strong><br><span>do
-                Jabaquara</span></a>
-          </div>
-        </div>
         <p class="footer-copy">
-          © <span id="ano-footer"></span> Todos os direitos reservados | Igreja Batista Reformada de Jabaquara<br>
+          © <span id="ano-footer"></span> Todos os direitos reservados | Igreja Batista Reformada do Jabaquara<br>
           CNPJ: [inserir CNPJ] – [inserir endereço completo]
         </p>
-        <a href="#" class="footer-privacidade">Privacidade e Termos</a>
       </div>
     </div>
   </section>
-
   <script>
-
-    //animação das seções
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotion && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
-      }, { threshold: 0.15 });
-      document.querySelectorAll('.reveal-on-scroll').forEach(el => io.observe(el));
-    } else {
-      document.querySelectorAll('.reveal-on-scroll').forEach(el => el.classList.add('is-visible'));
-    }
-
-
-
 
     // região do scroll
     const header = document.getElementById('cabecalho');
