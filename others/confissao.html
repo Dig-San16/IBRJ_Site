@@ -1771,13 +1771,12 @@
     <script>
 
     // região do scroll
+    const secoes = document.querySelectorAll('section[id]');
+    const linksNav = document.querySelectorAll('header nav a[href^="#"]');
     const header = document.getElementById('cabecalho');
     window.addEventListener('scroll', () => {
       header.classList.toggle('scrolled', window.scrollY > 40);
     });
-
-    const secoes = document.querySelectorAll('section[id]');
-    const linksNav = document.querySelectorAll('header nav a[href^="#"]');
 
     const spyObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {

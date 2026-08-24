@@ -15,48 +15,84 @@
     }
 
 
+    /* ---------- BARRA UTILITÁRIA ---------- */
+    #barra-utilitaria {
+      background-color: #0f1922;
+      border-bottom: 2px solid rgba(169, 128, 63, 0.22);
+      position: sticky;
+      top: 0;
+      z-index: 101;
+    }
+
+    .barra-utilitaria-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 0.5rem 20px;
+      box-sizing: border-box;
+    }
+
+    .barra-utilitaria-inner a {
+      color: #c7d0d6;
+      text-decoration: none;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      transition: opacity .2s ease, color .2s ease;
+    }
+
+    .barra-utilitaria-inner a:hover {
+      opacity: 1;
+      color: var(--brass-light, #c9a565);
+    }
+
+    .barra-utilitaria-inner a.destaque {
+      color: var(--brass-light, #c9a565);
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    .barra-utilitaria-inner .sep {
+      color: rgba(199, 208, 214, 0.3);
+      font-size: 0.68rem;
+    }
+
+    @media (max-width:720px) {
+      #barra-utilitaria {
+        display: none;
+      }
+    }
+
     /* ---------- HEADER ---------- */
     header#cabecalho {
       background-color: #16232d;
       display: flex;
-      padding: 20px;
+      padding: 0 20px;
       width: 100%;
       position: sticky;
-      top: 0;
+      top: 33px;
       z-index: 100;
       box-sizing: border-box;
       border-bottom: 1px solid rgba(169, 128, 63, 0.35);
     }
 
     .header-logo-texto {
+      margin: 0;
       display: flex;
-      flex-direction: column;
-      line-height: 1.2;
-      font-size: 0.78rem;
-      text-transform: uppercase;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
     }
 
-    .header-logo-texto strong {
-      font-family: 'Fraunces', serif;
-      font-weight: 600;
-      font-size: 0.82rem;
-      color: #eef2f5;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .header-logo-texto span {
-      font-size: 0.68rem;
-      color: #c9a565;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    header img {
-      margin: 10px;
-      height: 64px;
-      width: 64px;
-      object-fit: cover;
+    .header-logo-texto img {
+      height: 80px;
+      width: 300px;
+      object-fit: contain;
+      flex-shrink: 0;
     }
 
     .texto-header {
@@ -64,9 +100,11 @@
       align-items: center;
       justify-content: space-between;
       flex: 1;
+      max-width: 1080px;
+      margin: 0 auto;
       flex-wrap: wrap;
       gap: 1rem;
-      padding: 1rem 0;
+      padding: 0.85rem 0;
     }
 
     header nav {
@@ -96,10 +134,6 @@
     header nav a:hover {
       color: #c9a565;
       border-color: #c9a565;
-    }
-
-    header nav br {
-      display: none;
     }
 
     header nav #social {
@@ -134,7 +168,8 @@
     @media (max-width:720px) {
       header#cabecalho {
         flex-wrap: wrap;
-        padding: 1rem;
+        top: 0;
+        padding: 0.8rem 1rem;
       }
 
       .texto-header {
@@ -145,33 +180,19 @@
 
     /* ---------- estado encolhido ---------- */
     header#cabecalho.scrolled {
-      padding: 4px 20px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
       background-color: rgba(22, 35, 45, 0.5);
-      /* define a opacidade, mesma cor do header, só com alpha */
     }
 
-    header img {
-      transition: height .3s ease, width .3s ease, margin .3s ease;
+    .header-logo-texto img {
+      transition: height .3s ease, width .3s ease;
     }
 
-    header#cabecalho.scrolled img {
-      height: 4rem;
-      width: 4rem;
-      margin: 4px;
+    header#cabecalho.scrolled .header-logo-texto img {
+      height: 60px;
+      width: 270px;
     }
 
-    .header-logo-texto {
-      transition: font-size .3s ease, opacity .3s ease;
-    }
-
-    header#cabecalho.scrolled .header-logo-texto strong {
-      font-size: 0.7rem;
-    }
-
-    header#cabecalho.scrolled .header-logo-texto span {
-      font-size: 0.7rem;
-    }
 
     /* ---------- variáveis e base ---------- */
     :root {
@@ -617,40 +638,55 @@
     }
   </style>
 
+  <!--BARRA UTILITÁRIA-->
+  <div id="barra-utilitaria">
+    <div class="barra-utilitaria-inner">
+      <a href="contato.html">Contato</a>
+      <span class="sep">|</span>
+      <a href="#doacao">Contribua</a>
+      <span class="sep">|</span>
+      <a href="contato.html" class="destaque">Visite-nos</a>
+    </div>
+  </div>
+
   <!--HEADER-->
   <header id="cabecalho">
-    <img src="logo.png" alt="IBRJ">
     <div class="texto-header">
-      <div class="header-logo-texto">
-        <a href="../index.html" alt="IBRJ" style="text-decoration: none;"><strong>Igreja
-            Batista<br>Reformada</strong><br><span>do
-            Jabaquara</span></a>
-      </div>
+      <a href="#inicio" class="header-logo-texto">
+        <img src="logo.png" alt="Selo da Igreja Batista Reformada do Jabaquara">
+      </a>
       <nav>
+
         <a href="../index.html">Início</a>
         <a href="../index.html#sobre">Sobre nós</a>
         <a href="../index.html#confissao">Confissão</a>
         <a href="../index.html#doacao">Programação</a>
         <a href="contato.html">Contato</a>
+
         <br>
         <div id="social">
-          <a href="https://www.instagram.com/ibrjabaquara?igsh=MXFpZTkxamMzZjh6cQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+
+          <a href="https://www.instagram.com/ibrjabaquara?igsh=MXFpZTkxamMzZjh6cQ%3D%3D" rel="noopener noreferrer"
+            aria-label="Instagram">
             <svg class="icon" viewBox="0 0 24 24">
               <path
                 d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.41.61.24 1.05.52 1.51.98.46.46.74.9.98 1.51.17.46.36 1.26.41 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.41 2.43a4.1 4.1 0 0 1-.98 1.51 4.1 4.1 0 0 1-1.51.98c-.46.17-1.26.36-2.43.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.41a4.1 4.1 0 0 1-1.51-.98 4.1 4.1 0 0 1-.98-1.51c-.17-.46-.36-1.26-.41-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.43.24-.61.52-1.05.98-1.51a4.1 4.1 0 0 1 1.51-.98c.46-.17 1.26-.36 2.43-.41C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.74-.35.34-.56.67-.74 1.13-.14.35-.3.87-.34 1.83-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.96.2 1.48.34 1.83.18.46.39.79.74 1.13.34.35.67.56 1.13.74.35.14.87.3 1.83.34 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.74.35-.34.56-.67.74-1.13.14-.35.3-.87.34-1.83.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.83a3.03 3.03 0 0 0-.74-1.13 3.03 3.03 0 0 0-1.13-.74c-.35-.14-.87-.3-1.83-.34-1.23-.06-1.58-.07-4.73-.07zm0 3.06a5.94 5.94 0 1 1 0 11.88 5.94 5.94 0 0 1 0-11.88zm0 1.8a4.14 4.14 0 1 0 0 8.28 4.14 4.14 0 0 0 0-8.28zm6.17-1.99a1.39 1.39 0 1 1-2.78 0 1.39 1.39 0 0 1 2.78 0z" />
             </svg>
           </a>
+
           <a href="https://wa.me/5511962160424" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
             <svg class="icon" viewBox="0 0 24 24">
               <path
                 d="M12.04 2.1c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.33 4.95L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.9-4.44 9.9-9.9s-4.44-9.88-9.91-9.88zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.09.81.83-3.01-.2-.31a8.19 8.19 0 1 1 6.94 3.83zm4.5-6.14c-.25-.12-1.45-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.12.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.23-.16-.48-.28z" />
             </svg>
           </a>
+          
         </div>
       </nav>
     </div>
   </header>
 
+  
   <section id="contato" class="contato-full">
 
     <div class="mapa-wrap">
@@ -801,13 +837,12 @@
   <script>
 
     // região do scroll
+    const secoes = document.querySelectorAll('section[id]');
+    const linksNav = document.querySelectorAll('header nav a[href^="#"]');
     const header = document.getElementById('cabecalho');
     window.addEventListener('scroll', () => {
       header.classList.toggle('scrolled', window.scrollY > 40);
     });
-
-    const secoes = document.querySelectorAll('section[id]');
-    const linksNav = document.querySelectorAll('header nav a[href^="#"]');
 
     const spyObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
