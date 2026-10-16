@@ -1,21 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contato - Igreja Batista Reformada do Jabaquara</title>
+  <!-- Apenas UMA versão do EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
 </head>
 
 <body>
 
   <style>
-    body {
-      background-color: #16232d
+    :root {
+      --ink: #16232d;
+      --parchment: #f4efe3;
+      --parchment-dark: #e9dfc7;
+      --burgundy: #6f2c3f;
+      --brass: #a9803f;
+      --brass-light: #c9a565;
+      --charcoal: #2a2622;
+      --alice: #eef2f5;
+      --rule: rgba(169, 128, 63, 0.4);
     }
 
+    * {
+      box-sizing: border-box;
+    }
 
-    /* ---------- BARRA UTILITÁRIA ---------- */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--parchment);
+      color: var(--charcoal);
+      font-family: 'Source Serif 4', serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+/* ---------- BARRA UTILITÁRIA ---------- */
     #barra-utilitaria {
       background-color: #0f1922;
       border-bottom: 2px solid rgba(169, 128, 63, 0.22);
@@ -192,6 +222,7 @@
       height: 60px;
       width: 270px;
     }
+
 
 
     /* ---------- variáveis e base ---------- */
@@ -403,7 +434,7 @@
       align-self: flex-start;
       background: #c9a565;
       border: none;
-      font-weight: 500px;
+      font-weight: 500;
       font-family: 'Source Serif 4', serif;
       font-size: 0.9rem;
       text-transform: uppercase;
@@ -414,6 +445,11 @@
     .btn-enviar:hover {
       background: #a9803f;
       transition: background .2s ease;
+    }
+
+    .btn-enviar:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     @media (max-width:720px) {
@@ -563,7 +599,7 @@
       gap: 0.7rem;
     }
 
-    .qr-placeholder {
+    .qr-placeholder img {
       width: 130px;
       height: 130px;
       background: #0f1922;
@@ -621,13 +657,13 @@
       color: #c9a565;
     }
 
-    @media (max-width:900px) {
-      .footer-top {
+    @media (max-width: 900px) {
+      .doacao-top {
         grid-template-columns: 1fr;
         gap: 2.4rem;
       }
 
-      .footer-col.qrcode {
+      .doacao-col.qrcode {
         align-items: flex-start;
       }
 
@@ -638,55 +674,50 @@
     }
   </style>
 
-  <!--BARRA UTILITÁRIA-->
-  <div id="barra-utilitaria">
-    <div class="barra-utilitaria-inner">
-      <a href="contato.html">Contato</a>
-      <span class="sep">|</span>
-      <a href="#doacao">Contribua</a>
-      <span class="sep">|</span>
-      <a href="contato.html" class="destaque">Visite-nos</a>
+  <!-- TOPO: barra utilitária + header -->
+  <div id="topo">
+
+    <!--BARRA UTILITÁRIA-->
+    <div id="barra-utilitaria">
+      <div class="barra-utilitaria-inner">
+        <a href="#doacao">Contribua</a>
+        <span class="sep">|</span>
+        <a href="contato.html" class="destaque">Visite-nos</a>
+      </div>
     </div>
-  </div>
 
-  <!--HEADER-->
-  <header id="cabecalho">
-    <div class="texto-header">
-      <a href="#inicio" class="header-logo-texto">
-        <img src="logo.png" alt="Selo da Igreja Batista Reformada do Jabaquara">
-      </a>
-      <nav>
+    <!--HEADER-->
+    <header id="cabecalho">
+      <div class="texto-header">
+        <a href="#inicio" class="header-logo-texto">
+          <img src="logo.png" alt="Selo da Igreja Batista Reformada do Jabaquara">
+        </a>
+        <nav>
+          <a href="../index.html">Início</a>
+          <a href="../index.html#sobre">Sobre nós</a>
+          <a href="../index.html#confissao">Confissão</a>
+          <a href="../index.html#doacao">Programação</a>
+          <a href="contato.html">Contato</a>
+          <div id="social">
+            <a href="https://www.instagram.com/ibrjabaquara?igsh=MXFpZTkxamMzZjh6cQ%3D%3D" rel="noopener noreferrer"
+              aria-label="Instagram">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.41.61.24 1.05.52 1.51.98.46.46.74.9.98 1.51.17.46.36 1.26.41 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.41 2.43a4.1 4.1 0 0 1-.98 1.51 4.1 4.1 0 0 1-1.51.98c-.46.17-1.26.36-2.43.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.41a4.1 4.1 0 0 1-1.51-.98 4.1 4.1 0 0 1-.98-1.51c-.17-.46-.36-1.26-.41-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.43.24-.61.52-1.05.98-1.51a4.1 4.1 0 0 1 1.51-.98c.46-.17 1.26-.36 2.43-.41C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.74-.35.34-.56.67-.74 1.13-.14.35-.3.87-.34 1.83-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.96.2 1.48.34 1.83.18.46.39.79.74 1.13.34.35.67.56 1.13.74.35.14.87.3 1.83.34 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.74.35-.34.56-.67.74-1.13.14-.35.3-.87.34-1.83.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.83a3.03 3.03 0 0 0-.74-1.13 3.03 3.03 0 0 0-1.13-.74c-.35-.14-.87-.3-1.83-.34-1.23-.06-1.58-.07-4.73-.07zm0 3.06a5.94 5.94 0 1 1 0 11.88 5.94 5.94 0 0 1 0-11.88zm0 1.8a4.14 4.14 0 1 0 0 8.28 4.14 4.14 0 0 0 0-8.28zm6.17-1.99a1.39 1.39 0 1 1-2.78 0 1.39 1.39 0 0 1 2.78 0z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/5511962160424" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M12.04 2.1c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.33 4.95L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.9-4.44 9.9-9.9s-4.44-9.88-9.91-9.88zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.09.81.83-3.01-.2-.31a8.19 8.19 0 1 1 6.94 3.83zm4.5-6.14c-.25-.12-1.45-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.12.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.23-.16-.48-.28z" />
+              </svg>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
 
-        <a href="../index.html">Início</a>
-        <a href="../index.html#sobre">Sobre nós</a>
-        <a href="../index.html#confissao">Confissão</a>
-        <a href="../index.html#doacao">Programação</a>
-        <a href="contato.html">Contato</a>
-
-        <br>
-        <div id="social">
-
-          <a href="https://www.instagram.com/ibrjabaquara?igsh=MXFpZTkxamMzZjh6cQ%3D%3D" rel="noopener noreferrer"
-            aria-label="Instagram">
-            <svg class="icon" viewBox="0 0 24 24">
-              <path
-                d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.41.61.24 1.05.52 1.51.98.46.46.74.9.98 1.51.17.46.36 1.26.41 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.41 2.43a4.1 4.1 0 0 1-.98 1.51 4.1 4.1 0 0 1-1.51.98c-.46.17-1.26.36-2.43.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.41a4.1 4.1 0 0 1-1.51-.98 4.1 4.1 0 0 1-.98-1.51c-.17-.46-.36-1.26-.41-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.43.24-.61.52-1.05.98-1.51a4.1 4.1 0 0 1 1.51-.98c.46-.17 1.26-.36 2.43-.41C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.74-.35.34-.56.67-.74 1.13-.14.35-.3.87-.34 1.83-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.96.2 1.48.34 1.83.18.46.39.79.74 1.13.34.35.67.56 1.13.74.35.14.87.3 1.83.34 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.74.35-.34.56-.67.74-1.13.14-.35.3-.87.34-1.83.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.83a3.03 3.03 0 0 0-.74-1.13 3.03 3.03 0 0 0-1.13-.74c-.35-.14-.87-.3-1.83-.34-1.23-.06-1.58-.07-4.73-.07zm0 3.06a5.94 5.94 0 1 1 0 11.88 5.94 5.94 0 0 1 0-11.88zm0 1.8a4.14 4.14 0 1 0 0 8.28 4.14 4.14 0 0 0 0-8.28zm6.17-1.99a1.39 1.39 0 1 1-2.78 0 1.39 1.39 0 0 1 2.78 0z" />
-            </svg>
-          </a>
-
-          <a href="https://wa.me/5511962160424" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-            <svg class="icon" viewBox="0 0 24 24">
-              <path
-                d="M12.04 2.1c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.33 4.95L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.9-4.44 9.9-9.9s-4.44-9.88-9.91-9.88zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.09.81.83-3.01-.2-.31a8.19 8.19 0 1 1 6.94 3.83zm4.5-6.14c-.25-.12-1.45-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.12.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.23-.16-.48-.28z" />
-            </svg>
-          </a>
-          
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  
+  <!--CONTATO-->
   <section id="contato" class="contato-full">
 
     <div class="mapa-wrap">
@@ -703,7 +734,7 @@
               <path
                 d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
             </svg>
-            Av. João Pedro Cardoso, 363, sala 01 - Jabaquara - São Paulo/SP</p>
+            Av. João Pedro Cardoso, 363, sala 01 - Jabaquara - São Paulo/SP <br>04355-001</p>
         </div>
 
         <div class="info-bloco">
@@ -711,7 +742,7 @@
           <p><svg class="ic" viewBox="0 0 24 24">
               <path
                 d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.3 21 3 13.7 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z" />
-            </svg>[telefone]</p>
+            </svg>+55 11 96216-0424</p>
         </div>
 
         <div class="info-bloco">
@@ -720,7 +751,7 @@
               <path
                 d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2 .3v.3l8 5.4 8-5.4v-.3H4zm16 2.4-7.4 5a1 1 0 0 1-1.2 0L4 8.2v10.3h16V8.2z" />
             </svg>
-            <a href="mailto:contato@ibrjabaquara.com.br">[contato@ibrjabaquara.com.br]</a>
+            <a href="mailto:ibrjabaquara@gmail.com">ibrjabaquara@gmail.com</a>
           </p>
         </div>
 
@@ -743,17 +774,41 @@
         </div>
       </div>
     </div>
+
     <div class="contato-form">
       <h3>Entre em contato conosco!</h3>
-      <form id="form-contato"
-        onsubmit="event.preventDefault(); alert('Formulário ilustrativo — conecte a um serviço de e-mail ou backend.');">
-        <input type="text" name="nome" placeholder="Nome" required>
-        <input type="email" name="email" placeholder="E-mail" required>
-        <input type="text" name="cidade" placeholder="Cidade">
-        <textarea name="mensagem" placeholder="Mensagem" required></textarea>
-        <button type="submit" class="btn-enviar">Enviar</button>
+      <form id="form-contato">
+
+        <input 
+        type="text" 
+        name="name" 
+        placeholder="Nome" 
+        required>
+
+        <input 
+        type="email" 
+        name="email" 
+        placeholder="E-mail" 
+        required>
+
+        <input 
+        type="tel" 
+        name="telefone" 
+        placeholder="Telefone" 
+        required>
+
+        <textarea 
+        name="mensagem" 
+        placeholder="Mensagem" 
+        required></textarea>
+
+        <button 
+        type="submit" 
+        class="btn-enviar"
+        >Enviar</button>
       </form>
     </div>
+
   </section>
 
   <!-- DOACAO e FOOTER -->
@@ -762,6 +817,7 @@
       <div class="doacao-top">
 
         <div class="doacao-col programacao">
+
           <h1>Programações</h1>
 
           <div class="prog-item">
@@ -776,14 +832,14 @@
               Reunião de Oração Online</p>
           </div>
 
-
         </div>
 
         <div class="doacao-col contato-doacao">
           <h3>Envie-nos um email:</h3>
-          <p class="email-destaque"><a href="mailto:contato@ibrjabaquara.com.br">[contato@ibrjabaquara.com.br]</a></p>
+          <p class="email-destaque"><a href="mailto:ibrjabaquara@gmail.com">ibrjabaquara@gmail.com</a></p>
 
           <h3>Encontre-nos aqui também:</h3>
+
           <div class="redes-doacao">
             <a href="https://wa.me/5511962160424" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="rede whatsapp">
               <svg viewBox="0 0 24 24">
@@ -797,7 +853,7 @@
                   d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.41.61.24 1.05.52 1.51.98.46.46.74.9.98 1.51.17.46.36 1.26.41 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.41 2.43a4.1 4.1 0 0 1-.98 1.51 4.1 4.1 0 0 1-1.51.98c-.46.17-1.26.36-2.43.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.41a4.1 4.1 0 0 1-1.51-.98 4.1 4.1 0 0 1-.98-1.51c-.17-.46-.36-1.26-.41-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.43.24-.61.52-1.05.98-1.51a4.1 4.1 0 0 1 1.51-.98c.46-.17 1.26-.36 2.43-.41C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.74-.35.34-.56.67-.74 1.13-.14.35-.3.87-.34 1.83-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.96.2 1.48.34 1.83.18.46.39.79.74 1.13.34.35.67.56 1.13.74.35.14.87.3 1.83.34 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.74.35-.34.56-.67.74-1.13.14-.35.3-.87.34-1.83.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.83a3.03 3.03 0 0 0-.74-1.13 3.03 3.03 0 0 0-1.13-.74c-.35-.14-.87-.3-1.83-.34-1.23-.06-1.58-.07-4.73-.07zm0 3.06a5.94 5.94 0 1 1 0 11.88 5.94 5.94 0 0 1 0-11.88zm0 1.8a4.14 4.14 0 1 0 0 8.28 4.14 4.14 0 0 0 0-8.28zm6.17-1.99a1.39 1.39 0 1 1-2.78 0 1.39 1.39 0 0 1 2.78 0z" />
               </svg>
             </a>
-            <a href="mailto:contato@ibrjabaquara.com.br" target="_blank" aria-label="E-mail" class="rede email">
+            <a href="mailto:ibrjabaquara@gmail.com" aria-label="E-mail" class="rede email">
               <svg viewBox="0 0 24 24">
                 <path
                   d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2 .3v.3l8 5.4 8-5.4v-.3H4zm16 2.4-7.4 5a1 1 0 0 1-1.2 0L4 8.2v10.3h16V8.2z" />
@@ -807,7 +863,7 @@
 
           <div class="pix-bloco">
             <h3>Você pode contribuir financeiramente</h3>
-            <p class="pix-chave">PIX <strong>[inserir chave pix]</strong></p>
+            <p class="pix-chave">PIX <strong>69014288000150</strong></p>
             <ol>
               <li>Abra o aplicativo do seu banco</li>
               <li>Escolha a opção PIX e QR Code</li>
@@ -815,13 +871,14 @@
               <li>Insira o valor e confirme</li>
             </ol>
           </div>
+
         </div>
 
         <div class="doacao-col qrcode">
           <div class="qr-placeholder">
-            <span>QR Code<br>do Pix</span>
+            <img src="qrcode.png" alt="QR Code PIX">
           </div>
-          <p class="qr-nota">Substitua pela imagem do QR gerado pelo seu banco</p>
+
         </div>
       </div>
 
@@ -829,17 +886,22 @@
       <div class="footer-bottom">
         <p class="footer-copy">
           © <span id="ano-footer"></span> Todos os direitos reservados | Igreja Batista Reformada do Jabaquara<br>
-          CNPJ: [inserir CNPJ] – [inserir endereço completo]
+          CNPJ: 69.014.288/0001-50 – Av. João Pedro Cardoso, 363 - 01 - Jabaquara, São Paulo - SP, 04355-001
         </p>
       </div>
+
     </div>
   </section>
-  <script>
 
-    // região do scroll
+  <!-- Toastify carregado ANTES do script principal -->
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+  <script>
+    // ---------- scroll ----------
     const secoes = document.querySelectorAll('section[id]');
     const linksNav = document.querySelectorAll('header nav a[href^="#"]');
     const header = document.getElementById('cabecalho');
+
     window.addEventListener('scroll', () => {
       header.classList.toggle('scrolled', window.scrollY > 40);
     });
@@ -856,7 +918,61 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     secoes.forEach(secao => spyObserver.observe(secao));
 
-    //copyright
+
+    // ---------- envio de mensagens ----------
+    const publicKey = "EDnKA42bnNnpxNzQs";
+    const serviceID = "service_d4r7p2q";
+    const templateID = "template_veuak6d";
+    const emailDestino = "digsantos.hoode@gmail.com"
+
+    emailjs.init({ publicKey: publicKey });
+
+    function mostrarAviso(texto, sucesso) {
+      Toastify({
+        text: texto,
+        duration: 4000,
+        gravity: "bottom",
+        position: "right",
+        style: {
+          background: sucesso ? "#c9a565" : "#6f2c3f",
+          color: sucesso ? "#16232d" : "#f4efe3"
+        }
+      }).showToast();
+    }
+
+    const formContato = document.getElementById("form-contato");
+    const submitButton = formContato.querySelector(".btn-enviar");
+
+    formContato.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const dados = {
+        to_email: emailDestino,
+        name: formContato.elements["name"].value,
+        email: formContato.elements["email"].value,
+        telefone: formContato.elements["telefone"].value,
+        mensagem: formContato.elements["mensagem"].value
+      };
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Enviando...";
+
+      emailjs.send(serviceID, templateID, dados)
+        .then(() => {
+          mostrarAviso("Mensagem enviada com sucesso!", true);
+          formContato.reset();
+        })
+        .catch((error) => {
+          console.error("Erro no envio: ", error);
+          mostrarAviso("Não foi possível enviar. Tente novamente.", false);
+        })
+        .finally(() => {
+          submitButton.disabled = false;
+          submitButton.textContent = "Enviar";
+        });
+    });
+
+    // ---------- copyright ----------
     document.getElementById('ano-footer').textContent = new Date().getFullYear();
   </script>
 </body>

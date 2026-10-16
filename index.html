@@ -5,26 +5,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Igreja Batista Reformada do Jabaquara</title>
+  <link rel="icon" type="image/png" href="others/bestlogo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet">
-</head>
 
-<body>
+  <!-- Sem JavaScript, o conteúdo aparece direto, sem esperar a animação de entrada -->
+  <noscript>
+    <style>
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </noscript>
+
   <style>
-    body {
-      background-color: #16232d
+    /* ---------- ROLAGEM ---------- */
+    html {
+      scroll-behavior: smooth;
+      /* compensa a altura do topo fixo (barra + header) ao clicar no menu */
+      scroll-padding-top: 8.75rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ---------- TOPO: barra utilitária + header, fixos juntos ---------- */
+    #topo {
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     /* ---------- BARRA UTILITÁRIA ---------- */
     #barra-utilitaria {
       background-color: #0f1922;
       border-bottom: 2px solid rgba(169, 128, 63, 0.22);
-      position: sticky;
-      top: 0;
-      z-index: 101;
     }
 
     .barra-utilitaria-inner {
@@ -64,7 +86,7 @@
       font-size: 0.68rem;
     }
 
-    @media (max-width:720px) {
+    @media (max-width: 720px) {
       #barra-utilitaria {
         display: none;
       }
@@ -76,9 +98,6 @@
       display: flex;
       padding: 0 20px;
       width: 100%;
-      position: sticky;
-      top: 33px;
-      z-index: 100;
       box-sizing: border-box;
       border-bottom: 1px solid rgba(169, 128, 63, 0.35);
     }
@@ -89,13 +108,16 @@
       align-items: center;
       gap: 0.85rem;
       text-decoration: none;
+      max-width: 100%;
     }
 
     .header-logo-texto img {
       height: 80px;
       width: 300px;
+      max-width: 100%;
       object-fit: contain;
       flex-shrink: 0;
+      transition: height .3s ease, width .3s ease;
     }
 
     .texto-header {
@@ -103,6 +125,7 @@
       align-items: center;
       justify-content: space-between;
       flex: 1;
+      min-width: 0;
       max-width: 1080px;
       margin: 0 auto;
       flex-wrap: wrap;
@@ -168,10 +191,33 @@
       fill: #c9a565;
     }
 
-    @media (max-width:720px) {
+    /* ---------- estado encolhido (só no desktop, onde o topo fica fixo) ---------- */
+    @media (min-width: 721px) {
+      header#cabecalho.scrolled {
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+        background-color: rgba(22, 35, 45, 0.88);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+      }
+
+      header#cabecalho.scrolled .header-logo-texto img {
+        height: 60px;
+        width: 270px;
+      }
+    }
+
+    /* ---------- celular: o topo rola junto com a página ---------- */
+    @media (max-width: 720px) {
+      html {
+        scroll-padding-top: 0;
+      }
+
+      #topo {
+        position: static;
+      }
+
       header#cabecalho {
         flex-wrap: wrap;
-        top: 0;
         padding: 0.8rem 1rem;
       }
 
@@ -180,23 +226,6 @@
         align-items: flex-start;
       }
     }
-
-    /* ---------- estado encolhido ---------- */
-    header#cabecalho.scrolled {
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
-      background-color: rgba(22, 35, 45, 0.5);
-    }
-
-    .header-logo-texto img {
-      transition: height .3s ease, width .3s ease;
-    }
-
-    header#cabecalho.scrolled .header-logo-texto img {
-      height: 60px;
-      width: 270px;
-    }
-
-
 
     /* ---------- variáveis e base ---------- */
     :root {
@@ -213,6 +242,7 @@
 
     body {
       margin: 0;
+      background-color: var(--ink);
       font-family: 'Source Serif 4', serif;
       color: var(--charcoal);
     }
@@ -246,7 +276,6 @@
       color: var(--ink);
     }
 
-    main section,
     section#sobre,
     section#confissao {
       padding: 5.5rem 1.5rem;
@@ -355,46 +384,6 @@
       color: #d8dee2;
     }
 
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 0.85rem 1.6rem;
-      border-radius: 2px;
-      transition: transform .2s ease, background .2s ease, color .2s ease;
-    }
-
-    .btn-primary {
-      background: var(--brass);
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .btn-primary:hover {
-      background: var(--brass-light);
-      transform: translateY(-2px);
-    }
-
-    .btn-ghost {
-      border: 1px solid rgba(238, 242, 245, 0.4);
-      color: var(--alice);
-    }
-
-    .btn-ghost:hover {
-      border-color: var(--brass-light);
-      color: var(--brass-light);
-      transform: translateY(-2px);
-    }
-
     @keyframes reveal {
       to {
         opacity: 1;
@@ -440,7 +429,7 @@
       line-height: 1.55;
     }
 
-    @media (max-width:720px) {
+    @media (max-width: 720px) {
       .hero-links {
         grid-template-columns: 1fr;
       }
@@ -455,151 +444,232 @@
     }
 
     /* ---------- SOBRE ---------- */
-    section#sobre {
+    section#sobre.sobre {
+      padding: 0;
       background: var(--parchment);
+      border-bottom: none;
     }
 
-    section#sobre .section-head {
+    .sobre .section-head {
       margin-left: auto;
       margin-right: auto;
       text-align: center;
     }
 
-    .sobre-intro {
+    /* blocos (cada um com o fundo de uma das seções do site) */
+    .sb-bloco {
+      position: relative;
+      padding: 5.5rem 1.5rem;
+    }
+
+    .sb-bloco.escuro {
+      background: var(--ink);
+      color: var(--alice);
+      border-bottom: none;
+    }
+
+    .sb-bloco.pergaminho {
+      background: var(--parchment-dark);
+    }
+
+    /* filete dourado: no topo de "Presbitério" e no topo e no pé dos blocos escuros */
+    .sb-bloco.escuro::before,
+    .sb-bloco.escuro::after,
+    .sb-bloco.pergaminho::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 80%);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rule), transparent);
+    }
+
+    .sb-bloco.escuro::before,
+    .sb-bloco.pergaminho::before {
+      top: 2.2rem;
+    }
+
+    .sb-bloco.escuro::after {
+      bottom: 2.2rem;
+    }
+
+    .sb-bloco.escuro .section-head h2 {
+      color: var(--alice);
+    }
+
+    /* quem somos */
+    .sb-intro {
       max-width: 640px;
-      margin: 0 auto 4.5rem;
+      margin: 0 auto;
       text-align: center;
       color: #3a352f;
       font-size: 1.02rem;
     }
 
-    .sobre-intro p {
+    .sb-intro p {
       margin: 0 0 1rem;
     }
 
-    /* linha do tempo */
-    .timeline {
-      position: relative;
-      max-width: 900px;
+    /* nossa missão */
+    .sb-missao-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 3.2rem;
+      align-items: center;
+      max-width: 980px;
       margin: 0 auto;
     }
 
-    .timeline::before {
+    .sb-moldura {
+      position: relative;
+      margin: 0;
+      background: #0f1922;
+      border: 1px solid var(--rule);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+    }
+
+    .sb-moldura img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .sb-moldura::after {
       content: "";
       position: absolute;
-      left: 50%;
-      top: 6px;
-      bottom: 6px;
-      width: 1px;
-      background: linear-gradient(180deg, transparent, var(--rule) 6%, var(--rule) 94%, transparent);
-      transform: translateX(-50%);
+      inset: 10px;
+      border: 1px solid rgba(201, 165, 101, 0.3);
+      pointer-events: none;
     }
 
-    .timeline-item {
-      position: relative;
-      width: 50%;
-      padding: 0 3.2rem 4rem;
-      box-sizing: border-box;
+    .sb-missao-texto p {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #d8dee2;
     }
 
-    .timeline-item:nth-child(odd) {
-      left: 0;
-      text-align: right;
+    .sb-missao-texto strong {
+      color: var(--brass-light);
+      font-weight: 600;
     }
 
-    .timeline-item:nth-child(even) {
-      left: 50%;
-      text-align: left;
+    /* nossos diferenciais — mesma grade de filetes dos links do hero */
+    .sb-dif-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
     }
 
-    .timeline-marker {
-      position: absolute;
-      top: 0.15rem;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--parchment);
-      border: 2px solid var(--brass);
-      box-shadow: 0 0 0 5px var(--parchment);
+    .sb-card {
+      background: var(--ink);
+      padding: 1.9rem 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: background .25s ease;
     }
 
-    .timeline-item:nth-child(odd) .timeline-marker {
-      right: -6px;
+    .sb-card:hover {
+      background: #2b3030;
     }
 
-    .timeline-item:nth-child(even) .timeline-marker {
-      left: -6px;
+    .sb-card.vinho {
+      background: var(--burgundy);
     }
 
-    .timeline-step {
-      display: block;
+    .sb-card.vinho:hover {
+      background: #7d3449;
+    }
+
+    .sb-card.largo {
+      grid-column: span 2;
+    }
+
+    .sb-card svg {
+      width: 30px;
+      height: 30px;
+      stroke: var(--brass-light);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      margin-bottom: 0.3rem;
+    }
+
+    .sb-label {
       font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--brass);
-      margin-bottom: 0.5rem;
-    }
-
-    .timeline-item h3 {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: 1.25rem;
-      margin: 0 0 0.6rem;
-      color: var(--burgundy);
-    }
-
-    .timeline-item p {
-      font-size: 0.95rem;
-      line-height: 1.65;
-      color: #4a453c;
-      margin: 0;
-    }
-
-    /* item final — apresentação do pastor */
-    .timeline-final {
-      position: relative;
-      left: 0;
-      width: 100%;
-      padding: 0.5rem 1.5rem 0;
-      text-align: center;
-      box-sizing: border-box;
-    }
-
-    .timeline-final .timeline-marker {
-      left: 50%;
-      top: -0.6rem;
-      transform: translateX(-50%);
-      width: 15px;
-      height: 15px;
-      background: var(--brass);
-      border-color: var(--brass);
-    }
-
-    .pastor-card {
-      max-width: 480px;
-      margin: 1.6rem auto 0;
-      background: var(--ink);
-      border: 1px solid var(--rule);
-      padding: 2.6rem 2rem 2.2rem;
-    }
-
-    .pastor-figure img {
-      width: 118px;
-      height: 118px;
-      margin: 0 auto 1.4rem;
-      border-radius: 50%;
-      border: 1px solid var(--rule);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(238, 242, 245, 0.03);
-    }
-
-    .pastor-card .timeline-step {
       color: var(--brass-light);
     }
 
-    .pastor-card h3 {
+    .sb-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #c7d0d6;
+    }
+
+    .sb-card.vinho p {
+      color: #f0e4e8;
+    }
+
+    .sb-foto {
+      position: relative;
+      margin: 0;
+      min-height: 220px;
+      background: #0f1922;
+      overflow: hidden;
+    }
+
+    .sb-foto img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* presbitério */
+    .sb-pres-card {
+      position: relative;
+      max-width: 320px;
+      margin: 0 auto;
+      padding: 2.6rem 2rem 2.2rem;
+      text-align: center;
+      background: var(--ink);
+      border: 1px solid var(--rule);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.35);
+    }
+
+    .sb-pres-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201, 165, 101, 0.3);
+      pointer-events: none;
+    }
+
+    .sb-pres-card img {
+      display: block;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 1.4rem;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--rule);
+      background: rgba(238, 242, 245, 0.05);
+    }
+
+    .sb-pres-nome {
       font-family: 'Fraunces', serif;
       font-weight: 500;
       font-size: 1.3rem;
@@ -607,54 +677,45 @@
       margin: 0 0 0.2rem;
     }
 
-    .pastor-role {
+    .sb-pres-cargo {
       font-style: italic;
       font-size: 0.85rem;
       color: var(--brass-light);
-      margin: 0 0 1.1rem;
-    }
-
-    .pastor-card p.pastor-bio {
-      font-size: 0.9rem;
-      line-height: 1.7;
-      color: #cfd6da;
       margin: 0;
     }
 
-    @media (max-width: 720px) {
+    .sb-pres-desc {
+      color: var(--alice);
+    }
 
-      .timeline::before {
-        left: 6px;
+    /* responsivo */
+    @media (max-width: 860px) {
+      .sb-missao-grid {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
       }
 
-      .timeline-item,
-      .timeline-item:nth-child(odd),
-      .timeline-item:nth-child(even) {
-        left: 0;
-        width: 100%;
-        text-align: left;
-        padding: 0 0 2.6rem 2.4rem;
+      .sb-dif-grid {
+        grid-template-columns: 1fr 1fr;
       }
 
-      .timeline-item:nth-child(odd) .timeline-marker,
-      .timeline-item:nth-child(even) .timeline-marker {
-        left: 1px;
-        right: auto;
+      .sb-dif-grid .sb-foto:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .sb-bloco {
+        padding: 4rem 1.2rem;
       }
 
-      .timeline-final {
-        padding: 0.5rem 0 0 2.4rem;
-        text-align: left;
+      .sb-dif-grid {
+        grid-template-columns: 1fr;
       }
 
-      .timeline-final .timeline-marker {
-        left: 7px;
-        transform: none;
-      }
-
-      .pastor-card {
-        margin-left: 0;
-        text-align: center;
+      .sb-card.largo,
+      .sb-dif-grid .sb-foto:last-child {
+        grid-column: auto;
       }
     }
 
@@ -665,6 +726,7 @@
     }
 
     section#confissao .section-head {
+      max-width: 600px;
       margin-left: auto;
       margin-right: auto;
       text-align: center;
@@ -714,12 +776,13 @@
       margin: 0 0 1.6rem;
     }
 
+    /* ornamento (linha ✠ linha) usado abaixo dos títulos de seção */
     .ornament {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 0.8rem;
-      margin: 0 0 1.8rem;
+      margin: 1.4rem 0 0;
       color: var(--brass);
     }
 
@@ -775,30 +838,14 @@
       border-color: var(--brass-light);
     }
 
-    @media (max-width: 860px) {
-      .sobre-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .sobre-figure {
-        aspect-ratio: 16/9;
-        order: -1;
-      }
-
-      .values {
-        grid-template-columns: 1fr;
-      }
-    }
-
-
-    /* ---------- DOACAO ---------- */
-    section#doacao {
+    /* ---------- PROGRAMAÇÃO, CONTATO, DOAÇÃO (rodapé) ---------- */
+    footer#doacao {
       background: #16232d;
       color: #dbe2e6;
       padding: 3rem 2rem 1.6rem;
     }
 
-    section#doacao .wrap {
+    footer#doacao .wrap {
       max-width: 1200px;
       margin: 0 auto;
     }
@@ -819,14 +866,6 @@
     }
 
     .doacao-col h2 {
-      font-family: 'Fraunces', serif;
-      font-weight: 500;
-      font-size: 2rem;
-      color: #809cac;
-      margin: 0 0 1rem;
-    }
-
-    .doacao-col h1 {
       font-family: 'Fraunces', serif;
       font-weight: 500;
       font-size: 2rem;
@@ -931,29 +970,16 @@
       gap: 0.7rem;
     }
 
-    .qr-placeholder {
+    /* fundo branco garante que o QR Code seja legível mesmo com PNG transparente */
+    .qr-box img {
+      display: block;
       width: 130px;
       height: 130px;
-      background: #0f1922;
-      border: 1px dashed rgba(201, 165, 101, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #8b98a0;
-      font-size: 0.75rem;
-      line-height: 1.4;
+      box-sizing: border-box;
+      background: #fff;
+      object-fit: contain;
     }
 
-    .qr-nota {
-      font-size: 0.7rem;
-      color: #6b7981;
-      text-align: center;
-      max-width: 150px;
-      margin: 0;
-    }
-
-    /* ---------- FOOTER ---------- */
     .footer-rule {
       border: none;
       border-top: 1px solid rgba(201, 165, 101, 0.35);
@@ -975,27 +1001,16 @@
       line-height: 1.6;
       margin: 0;
       flex: 1;
-      min-width: 260px;
+      min-width: min(260px, 100%);
     }
 
-    .footer-privacidade {
-      font-size: 0.8rem;
-      color: #9fb0ba;
-      text-decoration: underline;
-      white-space: nowrap;
-    }
-
-    .footer-privacidade:hover {
-      color: #c9a565;
-    }
-
-    @media (max-width:900px) {
-      .footer-top {
+    @media (max-width: 900px) {
+      .doacao-top {
         grid-template-columns: 1fr;
         gap: 2.4rem;
       }
 
-      .footer-col.qrcode {
+      .doacao-col.qrcode {
         align-items: flex-start;
       }
 
@@ -1005,190 +1020,261 @@
       }
     }
   </style>
+</head>
 
-  <!--BARRA UTILITÁRIA-->
-  <div id="barra-utilitaria">
-    <div class="barra-utilitaria-inner">
-      <a href="others/contato.html">Contato</a>
-      <span class="sep">|</span>
-      <a href="#doacao">Contribua</a>
-      <span class="sep">|</span>
-      <a href="others/contato.html" class="destaque">Visite-nos</a>
+<body>
+
+  <!-- TOPO: barra utilitária + header (ficam fixos juntos) -->
+  <div id="topo">
+
+    <!--BARRA UTILITÁRIA-->
+    <div id="barra-utilitaria">
+      <div class="barra-utilitaria-inner">
+        <a href="#doacao">Contribua</a>
+        <span class="sep">|</span>
+        <a href="others/contato.html" class="destaque">Visite-nos</a>
+      </div>
     </div>
+
+    <!--HEADER-->
+    <header id="cabecalho">
+      <div class="texto-header">
+        <a href="#inicio" class="header-logo-texto">
+          <img src="others/logo.png" alt="Selo da Igreja Batista Reformada do Jabaquara">
+        </a>
+        <nav>
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre nós</a>
+          <a href="#confissao">Confissão</a>
+          <a href="#doacao">Programação</a>
+          <a href="others/contato.html">Contato</a>
+          <div id="social">
+            <a href="https://www.instagram.com/ibrjabaquara?igsh=MXFpZTkxamMzZjh6cQ%3D%3D" rel="noopener noreferrer"
+              aria-label="Instagram">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.41.61.24 1.05.52 1.51.98.46.46.74.9.98 1.51.17.46.36 1.26.41 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.41 2.43a4.1 4.1 0 0 1-.98 1.51 4.1 4.1 0 0 1-1.51.98c-.46.17-1.26.36-2.43.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.41a4.1 4.1 0 0 1-1.51-.98 4.1 4.1 0 0 1-.98-1.51c-.17-.46-.36-1.26-.41-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.43.24-.61.52-1.05.98-1.51a4.1 4.1 0 0 1 1.51-.98c.46-.17 1.26-.36 2.43-.41C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.74-.35.34-.56.67-.74 1.13-.14.35-.3.87-.34 1.83-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.96.2 1.48.34 1.83.18.46.39.79.74 1.13.34.35.67.56 1.13.74.35.14.87.3 1.83.34 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.74.35-.34.56-.67.74-1.13.14-.35.3-.87.34-1.83.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.83a3.03 3.03 0 0 0-.74-1.13 3.03 3.03 0 0 0-1.13-.74c-.35-.14-.87-.3-1.83-.34-1.23-.06-1.58-.07-4.73-.07zm0 3.06a5.94 5.94 0 1 1 0 11.88 5.94 5.94 0 0 1 0-11.88zm0 1.8a4.14 4.14 0 1 0 0 8.28 4.14 4.14 0 0 0 0-8.28zm6.17-1.99a1.39 1.39 0 1 1-2.78 0 1.39 1.39 0 0 1 2.78 0z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/5511962160424" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <svg class="icon" viewBox="0 0 24 24">
+                <path
+                  d="M12.04 2.1c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.33 4.95L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.9-4.44 9.9-9.9s-4.44-9.88-9.91-9.88zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.09.81.83-3.01-.2-.31a8.19 8.19 0 1 1 6.94 3.83zm4.5-6.14c-.25-.12-1.45-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.12.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.23-.16-.48-.28z" />
+              </svg>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
   </div>
 
-  <!--HEADER-->
-  <header id="cabecalho">
-    <div class="texto-header">
-      <a href="#inicio" class="header-logo-texto">
-        <img src="others/logo.png" alt="Selo da Igreja Batista Reformada do Jabaquara">
-      </a>
-      <nav>
-        <a href="#inicio">Início</a>
-        <a href="#sobre">Sobre nós</a>
-        <a href="#confissao">Confissão</a>
-        <a href="#doacao">Programação</a>
-        <a href="others/contato.html">Contato</a>
-        <br>
-        <div id="social">
-          <a href="https://www.instagram.com/ibrjabaquara?igsh=MXFpZTkxamMzZjh6cQ%3D%3D" rel="noopener noreferrer"
-            aria-label="Instagram">
-            <svg class="icon" viewBox="0 0 24 24">
-              <path
-                d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.41.61.24 1.05.52 1.51.98.46.46.74.9.98 1.51.17.46.36 1.26.41 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.41 2.43a4.1 4.1 0 0 1-.98 1.51 4.1 4.1 0 0 1-1.51.98c-.46.17-1.26.36-2.43.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.41a4.1 4.1 0 0 1-1.51-.98 4.1 4.1 0 0 1-.98-1.51c-.17-.46-.36-1.26-.41-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.43.24-.61.52-1.05.98-1.51a4.1 4.1 0 0 1 1.51-.98c.46-.17 1.26-.36 2.43-.41C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.74-.35.34-.56.67-.74 1.13-.14.35-.3.87-.34 1.83-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.96.2 1.48.34 1.83.18.46.39.79.74 1.13.34.35.67.56 1.13.74.35.14.87.3 1.83.34 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.74.35-.34.56-.67.74-1.13.14-.35.3-.87.34-1.83.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.83a3.03 3.03 0 0 0-.74-1.13 3.03 3.03 0 0 0-1.13-.74c-.35-.14-.87-.3-1.83-.34-1.23-.06-1.58-.07-4.73-.07zm0 3.06a5.94 5.94 0 1 1 0 11.88 5.94 5.94 0 0 1 0-11.88zm0 1.8a4.14 4.14 0 1 0 0 8.28 4.14 4.14 0 0 0 0-8.28zm6.17-1.99a1.39 1.39 0 1 1-2.78 0 1.39 1.39 0 0 1 2.78 0z" />
-            </svg>
-          </a>
-          <a href="https://wa.me/5511962160424" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-            <svg class="icon" viewBox="0 0 24 24">
-              <path
-                d="M12.04 2.1c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.33 4.95L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.9-4.44 9.9-9.9s-4.44-9.88-9.91-9.88zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.09.81.83-3.01-.2-.31a8.19 8.19 0 1 1 6.94 3.83zm4.5-6.14c-.25-.12-1.45-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.12.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.23-.16-.48-.28z" />
-            </svg>
-          </a>
-        </div>
-      </nav>
-    </div>
-  </header>
+  <main>
 
-  <!-- HERO / PÁGINA DE ROSTO -->
-  <section id="inicio">
-    <div class="titlepage">
-      <p class="solas eyebrow">Sola Scriptura<span class="dot">·</span>Sola Gratia<span class="dot">·</span>Sola
-        Fide<span class="dot">·</span>Solus Christus<span class="dot">·</span>Soli Deo Gloria</p>
-      <h1 class="hero-name">Igreja Batista<br><em>Reformada</em></h1>
-      <p class="hero-loc">do Jabaquara — São Paulo</p>
-      <img src="others/logo2.png" alt="">
-      <p class="hero-tag">Uma comunidade reunida em torno da Palavra, da graça e da adoração — pregação expositiva,
-        doutrina histórica e vida em comunhão.</p>
-      <div class="hero-cta">
-        <a href="others/contato.html" class="btn btn-primary">Visite-nos</a>
-        <a href="#confissao" class="btn btn-ghost">Nossa confissão</a>
-      </div>
-    </div>
-
-    <div class="hero-links reveal-on-scroll">
-      <a href="others/contato.html" class="hero-link-card">
-        <span class="hero-link-title">Primeira vez aqui?</span>
-        <span class="hero-link-desc">Informações práticas para quem vem nos visitar pela primeira vez.</span>
-      </a>
-      <a href="#confissao" class="hero-link-card">
-        <span class="hero-link-title">O que cremos</span>
-        <span class="hero-link-desc">Nossa confissão de fé e as convicções que nos guiam como igreja.</span>
-      </a>
-      <a href="#doacao" class="hero-link-card">
-        <span class="hero-link-title">Programação</span>
-        <span class="hero-link-desc">Horários dos cultos e das reuniões durante a semana.</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- SOBRE -->
-  <section id="sobre">
-    <div class="wrap reveal-on-scroll">
-      <div class="section-head">
-        <p class="eyebrow">Quem somos</p>
-        <h2>Sobre nós</h2>
+    <!-- HERO / PÁGINA DE ROSTO -->
+    <section id="inicio">
+      <div class="titlepage">
+        <p class="solas eyebrow">Sola Scriptura<span class="dot">·</span>Sola Gratia<span class="dot">·</span>Sola
+          Fide<span class="dot">·</span>Solus Christus<span class="dot">·</span>Soli Deo Gloria</p>
+        <h1 class="hero-name">Igreja Batista<br><em>Reformada</em></h1>
+        <p class="hero-loc">do Jabaquara — São Paulo</p>
+        <img src="others/logo2.png" alt="">
+        <p class="hero-tag">Uma comunidade reunida em torno da Palavra, da graça e da adoração — pregação expositiva,
+          doutrina histórica e vida em comunhão.</p>
       </div>
 
-      <div class="sobre-intro">
-        <p>A Igreja Reformada do Jabaquara é uma comunidade cristã comprometida com a pregação fiel das Escrituras e
-          com as doutrinas da graça, fundamentada nas cinco solas da Reforma — Sola Scriptura, Sola Fide, Sola
-          Gratia, Solus Christus e Soli Deo Gloria.</p>
-        <p>Recebemos com alegria quem deseja conhecer mais sobre a fé cristã, ainda que esteja apenas começando essa
-          jornada. Conheça, a seguir, os pilares da nossa comunidade e quem caminha à frente do rebanho.</p>
+      <div class="hero-links reveal-on-scroll">
+        <a href="#sobre" class="hero-link-card">
+          <span class="hero-link-title">Primeira vez aqui?</span>
+          <span class="hero-link-desc">Informações práticas para quem vem nos visitar pela primeira vez.</span>
+        </a>
+        <a href="#confissao" class="hero-link-card">
+          <span class="hero-link-title">O que cremos</span>
+          <span class="hero-link-desc">Nossa confissão de fé e as convicções que nos guiam como igreja.</span>
+        </a>
+        <a href="#doacao" class="hero-link-card">
+          <span class="hero-link-title">Programação</span>
+          <span class="hero-link-desc">Horários dos cultos e das reuniões durante a semana.</span>
+        </a>
       </div>
+    </section>
 
-      <div class="timeline">
-        <div class="timeline-item">
-          <span class="timeline-marker" aria-hidden="true"></span>
-          <span class="timeline-step">Fundamento</span>
-          <h3>Palavra</h3>
-          <p>Pregação expositiva, livro por livro, como centro da vida da igreja — cremos que a Escritura é
-            suficiente para guiar a fé e a prática de cada crente.</p>
-        </div>
+    <!-- SOBRE -->
+    <section id="sobre" class="sobre">
 
-        <div class="timeline-item">
-          <span class="timeline-marker" aria-hidden="true"></span>
-          <span class="timeline-step">Convicção</span>
-          <h3>Doutrina</h3>
-          <p>Fidelidade à confissão histórica reformada batista, herdeira da tradição que remonta à Reforma
-            Protestante e à Segunda Confissão de Fé Batista de Londres (1689).</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-marker" aria-hidden="true"></span>
-          <span class="timeline-step">Corpo</span>
-          <h3>Comunhão</h3>
-          <p>Vida compartilhada além do domingo, em pequenos grupos, discipulado e cuidado mútuo entre os membros da
-            igreja.</p>
-        </div>
-
-        <div class="timeline-item">
-          <span class="timeline-marker" aria-hidden="true"></span>
-          <span class="timeline-step">Adoração</span>
-          <h3>Culto</h3>
-          <p>Reunimo-nos aos domingos para adorar em espírito e verdade, celebrando a Palavra, os sacramentos e a
-            oração em nossa capela no Jabaquara.</p>
-        </div>
-
-        <!-- item final — liderança pastoral -->
-        <div class="timeline-final">
-          <span class="timeline-marker" aria-hidden="true"></span>
-          <div class="pastor-card">
-            <span class="timeline-step">Liderança</span>
-            <div class="pastor-figure">
-              <img src="pastor.png" alt="">
+      <!-- Quem somos -->
+      <div class="sb-bloco claro">
+        <div class="wrap reveal-on-scroll">
+          <div class="section-head">
+            <p class="eyebrow">Quem somos</p>
+            <h2>Sobre nós</h2>
+            <div class="ornament" aria-hidden="true">
+              <span class="line"></span>
+              <span>✠</span>
+              <span class="line"></span>
             </div>
-            <h3>William Teixeira</h3>
-            <p class="pastor-role">Pastor</p>
-            <p class="pastor-bio">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Modi nihil atque, vitae et
-              unde, nisi harum quae id maxime vero corporis, porro iure quaerat laborum rerum illo accusantium odit!
-              Omnis.</p>
+          </div>
+
+          <div class="sb-intro">
+            <p>Somos uma comunidade cristã comprometida com a pregação fiel das Escrituras e com as doutrinas da graça,
+              fundamentada nas cinco solas da Reforma — Sola Scriptura, Sola Fide, Sola Gratia, Solus Christus e Soli
+              Deo Gloria.</p>
+            <p>Recebemos com alegria quem deseja conhecer mais sobre a fé cristã, ainda que esteja apenas começando
+              essa jornada. Conheça, a seguir, a nossa missão, o que nos caracteriza e quem caminha à frente do
+              rebanho.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- CONFISSÃO — elemento assinatura -->
-  <section id="confissao">
-    <div class="wrap reveal-on-scroll">
-      <div class="section-head" style="margin-left:auto; margin-right:auto; text-align:center; max-width:600px;">
-        <p class="eyebrow">O que cremos</p>
-        <h2>Confissão de Fé</h2>
+      <!-- Nossa missão -->
+      <div class="sb-bloco escuro">
+        <div class="wrap reveal-on-scroll">
+          <div class="section-head">
+            <h2>Nossa missão</h2>
+          </div>
+
+          <div class="sb-missao-grid">
+            <figure class="sb-moldura">
+              <img src="others/sobre-1.jpg" alt="Momento de culto na igreja" loading="lazy">
+            </figure>
+
+            <div class="sb-missao-texto">
+              <p>Deus é o alvo supremo de tudo o que existe, e procuramos honrá-lo em tudo o que fazemos — na pregação,
+                na oração, na vida em comunhão e no testemunho diante do mundo.</p>
+              <p>Nossa missão é <strong>proclamar o evangelho de Cristo</strong>, <strong>fazer discípulos</strong> e
+                <strong>edificar os santos</strong> por meio da pregação fiel das Escrituras, do ensino sólido e do
+                cuidado mútuo entre os irmãos.</p>
+              <p>Buscamos comunhão com igrejas irmãs por meio de associações, confiantes de que, pelo poder do Espírito Santo, 
+                juntos podemos fazer mais do que sozinhos.</p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="page">
-        <p class="page-kicker">Segundo a</p>
-        <p class="page-title">Segunda Confissão de Fé Batista de Londres<br>(1689)</p>
-        <div class="ornament" aria-hidden="true">
-          <span class="line"></span>
-          <span>✠</span>
-          <span class="line"></span>
+      <!-- Nossos diferenciais -->
+      <div class="sb-bloco claro">
+        <div class="wrap reveal-on-scroll">
+          <div class="section-head">
+            <h2>Diferenciais</h2>
+          </div>
+
+          <div class="sb-dif-grid">
+
+            <div class="sb-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z" />
+                <path d="M8 7h7M8 11h7" />
+              </svg>
+              <span class="sb-label">Pregação expositiva</span>
+              <p>A Escritura explicada livro por livro, como centro de todos os cultos e da vida da igreja.</p>
+            </div>
+
+            <div class="sb-card vinho">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+                <path d="M9 8h6M9 12h6M9 16h3" />
+              </svg>
+              <span class="sb-label">Convicção</span>
+              <p>Subscrevemos a Segunda Confissão de Fé Batista de Londres (1689), herdeira da Reforma Protestante.
+              </p>
+            </div>
+
+            <div class="sb-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="8" r="3" />
+                <circle cx="17" cy="9" r="2.5" />
+                <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 2 6 5.5" />
+              </svg>
+              <span class="sb-label">Comunhão e discipulado</span>
+              <p>Vida compartilhada além do domingo, em pequenos grupos e no cuidado mútuo entre os membros.</p>
+            </div>
+
+            <figure class="sb-foto"><img src="others/sobre-4.png" alt="" loading="lazy"></figure>
+
+            <div class="sb-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2v4M10 4h4M5 21V12l7-4 7 4v9M9 21v-5a3 3 0 0 1 6 0v5M3 21h18" />
+              </svg>
+              <span class="sb-label">Adoração</span>
+              <p>Reunimo-nos para adorar em espírito e verdade, celebrando a Palavra e a oração.</p>
+            </div>
+
+            <figure class="sb-foto"><img src="others/sobre-5.png" alt="" loading="lazy"></figure>
+
+            <div class="sb-card vinho largo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 21V8a4 4 0 0 0-8 0v2" />
+              </svg>
+              <span class="sb-label">Cuidado</span>
+              <p>Atenção às necessidades de cada ovelha, no coração do Jabaquara, em São Paulo.</p>
+            </div>
+
+            <figure class="sb-foto"><img src="others/sobre-3.jpg" alt="" loading="lazy"></figure>
+
+          </div>
         </div>
-        <div class="page-body">
-          <p>Subscrevemos como igreja a confissão batista de 1689, herdeira da tradição reformada expressa na Confissão
-            de Westminster e na Confissão de Savoy, adaptada à convicção batista quanto ao batismo de crentes. Nela
-            encontramos um resumo fiel do ensino das Escrituras sobre Deus, a salvação, a igreja e a vida cristã.</p>
-          <p>Isso significa que cremos na soberania de Deus na criação e na redenção, na suficiência da Escritura para
-            fé e prática, na salvação pela graça mediante a fé em Cristo, e na igreja local como comunidade de crentes
-            batizados, reunida sob a Palavra e o cuidado pastoral.</p>
-        </div>
-        <p class="marginal">cf. 2ª Confissão Batista de Londres, caps. 1–2</p>
       </div>
 
-      <a href="others/confissao.html" class="confissao-link">Ler a confissão completa →</a>
-    </div>
-  </section>
+      <!-- Presbitério -->
+      <div class="sb-bloco pergaminho">
+        <div class="wrap reveal-on-scroll">
+          <div class="section-head">
+            <h2>Presbitério</h2>
+          </div>
 
-  <br>
+          <div class="sb-pres-card">
+            <img src="others/pastor.png" alt="Pastor William Teixeira" loading="lazy">
+            <p class="sb-pres-nome">William Teixeira</p>
+            <p class="sb-pres-cargo">Pastor</p>
+            <p class="sb-pres-desc">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Excepturi rem, in earum dicta suscipit, rerum voluptatibus illum possimus porro tempora dolore libero accusamus, deserunt consequatur reprehenderit harum molestias. Excepturi, eveniet.</p>
+          </div>
 
-  <!-- DOACAO e FOOTER -->
-  <section id="doacao">
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CONFISSÃO — elemento assinatura -->
+    <section id="confissao">
+      <div class="wrap reveal-on-scroll">
+        <div class="section-head">
+          <p class="eyebrow">O que cremos</p>
+          <h2>Confissão de Fé</h2>
+          <div class="ornament" aria-hidden="true">
+            <span class="line"></span>
+            <span>✠</span>
+            <span class="line"></span>
+          </div>
+        </div>
+
+        <div class="page">
+          <p class="page-kicker">Segundo a</p>
+          <p class="page-title">Segunda Confissão de Fé Batista de Londres<br>(1689)</p>
+          <div class="page-body">
+            <p>Subscrevemos como igreja a confissão batista de 1689, herdeira da tradição reformada expressa na
+              Confissão de Westminster e na Confissão de Savoy, adaptada à convicção batista quanto ao batismo de
+              crentes. Nela encontramos um resumo fiel do ensino das Escrituras sobre Deus, a salvação, a igreja e a
+              vida cristã.</p>
+            <p>Isso significa que cremos na soberania de Deus na criação e na redenção, na suficiência da Escritura
+              para fé e prática, na salvação pela graça mediante a fé em Cristo, e na igreja local como comunidade de
+              crentes batizados, reunida sob a Palavra e o cuidado pastoral.</p>
+          </div>
+          <p class="marginal">cf. 2ª Confissão Batista de Londres, caps. 1–2</p>
+        </div>
+
+        <a href="others/confissao.html" class="confissao-link">Ler a confissão completa →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PROGRAMAÇÃO, CONTATO, DOAÇÃO e RODAPÉ -->
+  <footer id="doacao">
     <div class="wrap">
       <div class="doacao-top">
 
         <div class="doacao-col programacao">
-          <h1>Programações</h1>
+          <h2>Programações</h2>
 
           <div class="prog-item">
             <h4>Domingo</h4>
@@ -1198,14 +1284,15 @@
 
           <div class="prog-item">
             <h4>Quarta</h4>
-            <p>20:00 <br>
+            <p>20h00 <br>
               Reunião de Oração Online</p>
+            <!-- TODO: incluir aqui o link (ou as instruções) para entrar na reunião online -->
           </div>
         </div>
 
         <div class="doacao-col contato-doacao">
           <h3>Envie-nos um email:</h3>
-          <p class="email-destaque"><a href="mailto:contato@ibrjabaquara.com.br">[contato@ibrjabaquara.com.br]</a></p>
+          <p class="email-destaque"><a href="mailto:ibrjabaquara@gmail.com">ibrjabaquara@gmail.com</a></p>
 
           <h3>Encontre-nos aqui também:</h3>
           <div class="redes-doacao">
@@ -1223,7 +1310,7 @@
                   d="M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.43.41.61.24 1.05.52 1.51.98.46.46.74.9.98 1.51.17.46.36 1.26.41 2.43.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.41 2.43a4.1 4.1 0 0 1-.98 1.51 4.1 4.1 0 0 1-1.51.98c-.46.17-1.26.36-2.43.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.43-.41a4.1 4.1 0 0 1-1.51-.98 4.1 4.1 0 0 1-.98-1.51c-.17-.46-.36-1.26-.41-2.43C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.43.24-.61.52-1.05.98-1.51a4.1 4.1 0 0 1 1.51-.98c.46-.17 1.26-.36 2.43-.41C8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.73.07-.96.04-1.48.2-1.83.34-.46.18-.79.39-1.13.74-.35.34-.56.67-.74 1.13-.14.35-.3.87-.34 1.83-.06 1.23-.07 1.58-.07 4.73s.01 3.5.07 4.73c.04.96.2 1.48.34 1.83.18.46.39.79.74 1.13.34.35.67.56 1.13.74.35.14.87.3 1.83.34 1.23.06 1.58.07 4.73.07s3.5-.01 4.73-.07c.96-.04 1.48-.2 1.83-.34.46-.18.79-.39 1.13-.74.35-.34.56-.67.74-1.13.14-.35.3-.87.34-1.83.06-1.23.07-1.58.07-4.73s-.01-3.5-.07-4.73c-.04-.96-.2-1.48-.34-1.83a3.03 3.03 0 0 0-.74-1.13 3.03 3.03 0 0 0-1.13-.74c-.35-.14-.87-.3-1.83-.34-1.23-.06-1.58-.07-4.73-.07zm0 3.06a5.94 5.94 0 1 1 0 11.88 5.94 5.94 0 0 1 0-11.88zm0 1.8a4.14 4.14 0 1 0 0 8.28 4.14 4.14 0 0 0 0-8.28zm6.17-1.99a1.39 1.39 0 1 1-2.78 0 1.39 1.39 0 0 1 2.78 0z" />
               </svg>
             </a>
-            <a href="mailto:contato@ibrjabaquara.com.br" target="_blank" aria-label="E-mail" class="rede email">
+            <a href="mailto:ibrjabaquara@gmail.com" aria-label="E-mail" class="rede email">
               <svg viewBox="0 0 24 24">
                 <path
                   d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2 .3v.3l8 5.4 8-5.4v-.3H4zm16 2.4-7.4 5a1 1 0 0 1-1.2 0L4 8.2v10.3h16V8.2z" />
@@ -1233,21 +1320,20 @@
 
           <div class="pix-bloco">
             <h3>Você pode contribuir financeiramente</h3>
-            <p class="pix-chave">PIX <strong>[inserir chave pix]</strong></p>
+            <p class="pix-chave">PIX <strong>69014288000150</strong></p>
             <ol>
-              <li>Abra o aplicativo do seu banco</li>
+              <li>Abra o aplicativo do banco</li>
               <li>Escolha a opção PIX e QR Code</li>
-              <li>Aponte a câmera do seu celular para o código</li>
+              <li>Aponte a câmera do celular para o código</li>
               <li>Insira o valor e confirme</li>
             </ol>
           </div>
         </div>
 
         <div class="doacao-col qrcode">
-          <div class="qr-placeholder">
-            <span>QR Code<br>do Pix</span>
+          <div class="qr-box">
+            <img src="others/qrcode.png" alt="QR Code do PIX da igreja">
           </div>
-          <p class="qr-nota">Substitua pela imagem do QR gerado pelo seu banco</p>
         </div>
       </div>
 
@@ -1255,11 +1341,12 @@
       <div class="footer-bottom">
         <p class="footer-copy">
           © <span id="ano-footer"></span> Todos os direitos reservados | Igreja Batista Reformada do Jabaquara<br>
-          CNPJ: [inserir CNPJ] – [inserir endereço completo]
+          CNPJ: 69.014.288/0001-50 – Av. João Pedro Cardoso, 363 - 01 - Jabaquara, São Paulo - SP, 04355-001
         </p>
       </div>
     </div>
-  </section>
+  </footer>
+
   <script>
 
     //animação das seções
@@ -1275,12 +1362,17 @@
 
 
     // região do scroll
-    const secoes = document.querySelectorAll('section[id]');
+    const secoes = document.querySelectorAll('section[id], footer[id]');
     const linksNav = document.querySelectorAll('header nav a[href^="#"]');
     const header = document.getElementById('cabecalho');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 40);
-    });
+
+    const atualizaTopo = () => {
+      const y = window.scrollY;
+      if (y > 60) header.classList.add('scrolled');
+      else if (y < 20) header.classList.remove('scrolled');
+    };
+    window.addEventListener('scroll', atualizaTopo, { passive: true });
+    atualizaTopo();
 
     const spyObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1300,6 +1392,5 @@
   </script>
 
 </body>
-
 
 </html>
